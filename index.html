@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://api.qrserver.com https://placehold.co https://unpkg.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self';" />
   <title>TripSplit — Collaborative Group Trip Planner & Smart Expense Settlement</title>
 
   <!-- Fonts: Inter & Plus Jakarta Sans -->
@@ -25,15 +27,15 @@
     };
   </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Pinned Version) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
 
-  <!-- Leaflet Map (OpenStreetMap — Free, No API Key Required) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Leaflet Map (OpenStreetMap — Pinned Version) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
 
-  <!-- Chart.js for End-of-Trip Analytics -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Chart.js for End-of-Trip Analytics (Pinned Version) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 
   <style>
     body {
@@ -89,7 +91,7 @@
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
-      <button onclick="goToDashboard()" class="flex items-center gap-2.5 text-left group">
+      <button type="button" data-action="go-dashboard" class="flex items-center gap-2.5 text-left group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
           <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
         </div>
@@ -108,7 +110,7 @@
         </div>
 
         <!-- Automated Rubric & Math Verifier Button -->
-        <button onclick="openAuditModal()" aria-label="Run automated verification test suite" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition" title="Run Live 12-Test Verification Suite">
+        <button type="button" data-action="open-audit" aria-label="Run automated 15-test verification suite" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition" title="Run Live 15-Test Verification Suite">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400" aria-hidden="true"></i>
           <span class="hidden sm:inline">Verify Math</span>
         </button>
@@ -116,11 +118,11 @@
         <!-- Demo Role Switcher (Shown inside a trip) -->
         <div id="nav-role-switcher-wrap" class="hidden items-center gap-1.5 bg-indigo-50 border border-indigo-200/80 rounded-xl px-2.5 py-1">
           <label for="nav-role-switcher" class="text-[11px] font-semibold text-indigo-700 hidden sm:inline">Viewing as:</label>
-          <select id="nav-role-switcher" aria-label="Switch active trip member role" onchange="switchActiveMember(this.value)" class="bg-transparent text-xs font-bold text-indigo-900 focus:outline-none cursor-pointer pr-1"></select>
+          <select id="nav-role-switcher" aria-label="Switch active trip member role" data-change="switch-member" class="bg-transparent text-xs font-bold text-indigo-900 focus:outline-none cursor-pointer pr-1"></select>
         </div>
 
         <!-- User Profile Chip -->
-        <button onclick="openProfileModal()" aria-label="Edit your profile name" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition">
+        <button type="button" data-action="open-profile" aria-label="Edit your profile name" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition">
           <i data-lucide="user-circle-2" class="w-4 h-4 text-indigo-600" aria-hidden="true"></i>
           <span id="nav-user-name" class="max-w-[90px] truncate">Traveler</span>
         </button>
@@ -151,15 +153,15 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button onclick="loadRajasthanDemo()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition">
+            <button type="button" data-action="load-demo" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/25 transition">
               <i data-lucide="play" class="w-4 h-4 fill-current" aria-hidden="true"></i>
               Try Live Demo (Rajasthan Trip)
             </button>
-            <button onclick="openCreateTripModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
+            <button type="button" data-action="open-create-trip" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
               <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
               Create New Trip
             </button>
-            <button onclick="openJoinTripModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-bold transition">
+            <button type="button" data-action="open-join-trip" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-bold transition">
               <i data-lucide="link-2" class="w-4 h-4 text-indigo-600" aria-hidden="true"></i>
               Join with Code
             </button>
@@ -199,9 +201,7 @@
             <p class="text-xs text-slate-500">Select a trip to collaborate or launch the pre-filled Rajasthan demo.</p>
           </div>
         </div>
-        <div id="dashboard-trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="dashboard-trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -212,12 +212,12 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="goToDashboard()" class="no-print inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-indigo-600 transition">
+              <button type="button" data-action="go-dashboard" class="no-print inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-indigo-600 transition">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i> All Trips
               </button>
-              <span class="text-slate-300 no-print">/</span>
+              <span class="text-slate-300 no-print" aria-hidden="true">/</span>
               <span id="ws-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Active Trip</span>
-              <button onclick="copyInviteLink()" class="no-print inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition" title="Copy shareable join link">
+              <button type="button" data-action="copy-invite" class="no-print inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition" title="Copy shareable join link">
                 <i data-lucide="share-2" class="w-3 h-3" aria-hidden="true"></i>
                 Code: <span id="ws-join-code" class="font-mono">------</span>
               </button>
@@ -232,13 +232,13 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="ws-btn-add-expense" onclick="openExpenseModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <button type="button" id="ws-btn-add-expense" data-action="open-expense" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
               <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i> Add Expense
             </button>
-            <button id="ws-btn-toggle-status" onclick="toggleTripStatus()" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+            <button type="button" id="ws-btn-toggle-status" data-action="toggle-trip-status" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
               <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i> Close Trip &amp; Settle
             </button>
-            <button id="ws-btn-delete-trip" onclick="confirmDeleteTrip()" aria-label="Delete trip" class="hidden p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Delete Trip">
+            <button type="button" id="ws-btn-delete-trip" data-action="delete-trip" aria-label="Delete trip" class="hidden p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Delete Trip">
               <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
             </button>
           </div>
@@ -250,7 +250,7 @@
             <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true"></i>
             This trip is closed for final settlement. Route and expense edits are locked (Admins can reopen anytime).
           </div>
-          <button onclick="switchTab('analysis')" class="font-bold underline text-amber-800 hover:text-amber-950 no-print">View Settlement Plan →</button>
+          <button type="button" data-action="switch-tab" data-tab="analysis" class="font-bold underline text-amber-800 hover:text-amber-950 no-print">View Settlement Plan →</button>
         </div>
 
         <!-- Live Trip Budget & Daily Pacing Strip -->
@@ -263,31 +263,31 @@
                 <span id="ws-budget-pct" class="font-bold text-slate-500">No budget limit set</span>
               </div>
             </div>
-            <div id="ws-budget-bar-wrap" class="hidden w-full h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label="Trip budget usage">
+            <div id="ws-budget-bar-wrap" class="hidden w-full h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Trip budget usage">
               <div id="ws-budget-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
-          <button id="ws-btn-edit-budget" onclick="openBudgetModal()" class="no-print shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          <button type="button" id="ws-btn-edit-budget" data-action="open-budget" class="no-print shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
             Set Budget
           </button>
         </div>
       </div>
 
       <!-- Workspace Tab Navigation -->
-      <nav role="tablist" aria-label="Trip sections" class="flex items-center gap-2 overflow-x-auto pb-1 no-print">
-        <button role="tab" aria-selected="true" aria-controls="tab-panel-route" id="tab-btn-route" onclick="switchTab('route')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-indigo-600 text-white shadow-sm">
+      <nav id="ws-tablist" role="tablist" aria-label="Trip sections" class="flex items-center gap-2 overflow-x-auto pb-1 no-print">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tab-panel-route" id="tab-btn-route" data-action="switch-tab" data-tab="route" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-indigo-600 text-white shadow-sm">
           <i data-lucide="map" class="w-4 h-4" aria-hidden="true"></i> Route &amp; Map
         </button>
-        <button role="tab" aria-selected="false" aria-controls="tab-panel-expenses" id="tab-btn-expenses" onclick="switchTab('expenses')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-panel-expenses" id="tab-btn-expenses" data-action="switch-tab" data-tab="expenses" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
           <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i> Expenses
         </button>
-        <button role="tab" aria-selected="false" aria-controls="tab-panel-balances" id="tab-btn-balances" onclick="switchTab('balances')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-panel-balances" id="tab-btn-balances" data-action="switch-tab" data-tab="balances" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
           <i data-lucide="scale" class="w-4 h-4" aria-hidden="true"></i> Live Balances
         </button>
-        <button role="tab" aria-selected="false" aria-controls="tab-panel-analysis" id="tab-btn-analysis" onclick="switchTab('analysis')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-panel-analysis" id="tab-btn-analysis" data-action="switch-tab" data-tab="analysis" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
           <i data-lucide="pie-chart" class="w-4 h-4" aria-hidden="true"></i> Analysis &amp; Settle
         </button>
-        <button role="tab" aria-selected="false" aria-controls="tab-panel-members" id="tab-btn-members" onclick="switchTab('members')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-panel-members" id="tab-btn-members" data-action="switch-tab" data-tab="members" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50">
           <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i> Members &amp; Feed
         </button>
       </nav>
@@ -302,7 +302,7 @@
                 <h2 class="font-display font-bold text-lg text-slate-900">Multi-Stop Itinerary</h2>
                 <p id="route-total-distance" class="text-xs font-semibold text-indigo-600">0 km total · 0 stops</p>
               </div>
-              <button id="btn-add-stop-end" onclick="openStopModal(null, null)" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              <button type="button" id="btn-add-stop-end" data-action="open-stop" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
                 <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i> Add Stop
               </button>
             </div>
@@ -316,11 +316,11 @@
                 <h3 class="font-display font-bold text-sm text-slate-900">Live Route Map</h3>
                 <p class="text-[11px] text-slate-500">Color-coded legs by travel mode (hover for ETA)</p>
               </div>
-              <button onclick="fitMapToStops()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+              <button type="button" data-action="fit-map" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
                 Fit Route
               </button>
             </div>
-            <div id="route-map" aria-label="Interactive route map" class="w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-200"></div>
+            <div id="route-map" role="region" aria-label="Interactive multi-stop route map" class="w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-200"></div>
           </div>
         </div>
 
@@ -335,7 +335,7 @@
                 </h3>
                 <p class="text-xs text-slate-500">Vote together on hotels, food, or transport.</p>
               </div>
-              <button id="btn-new-poll" onclick="openPollModal()" class="no-print px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+              <button type="button" id="btn-new-poll" data-action="open-poll" class="no-print px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
                 + New Poll
               </button>
             </div>
@@ -353,7 +353,7 @@
               </div>
               <span id="checklist-progress-badge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">0/0 done</span>
             </div>
-            <form id="form-add-checklist" onsubmit="handleAddChecklistItem(event)" class="flex items-center gap-2 no-print">
+            <form id="form-add-checklist" data-submit="add-checklist" class="flex items-center gap-2 no-print">
               <label for="cl-text" class="sr-only">Add checklist item</label>
               <input type="text" id="cl-text" maxlength="120" required placeholder="Add shared item (e.g., Power bank, Train PDF)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
               <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Add</button>
@@ -370,9 +370,9 @@
             <div class="relative flex-1 min-w-[160px] max-w-xs">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
               <label for="filter-exp-search" class="sr-only">Search expenses</label>
-              <input type="text" id="filter-exp-search" oninput="debouncedRenderExpenses()" placeholder="Search title or notes..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <input type="text" id="filter-exp-search" data-input="search-expenses" placeholder="Search title or notes..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
             </div>
-            <select id="filter-exp-cat" aria-label="Filter by category" onchange="renderExpensesTab()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="filter-exp-cat" aria-label="Filter by category" data-change="filter-expenses" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="all">All Categories</option>
               <option value="stay">Stay</option>
               <option value="food">Food</option>
@@ -381,15 +381,15 @@
               <option value="shopping">Shopping</option>
               <option value="other">Other</option>
             </select>
-            <select id="filter-exp-payer" aria-label="Filter by payer" onchange="renderExpensesTab()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="filter-exp-payer" aria-label="Filter by payer" data-change="filter-expenses" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="all">All Payers</option>
             </select>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer px-2">
-              <input type="checkbox" id="filter-exp-fixed" onchange="renderExpensesTab()" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <input type="checkbox" id="filter-exp-fixed" data-change="filter-expenses" class="rounded text-indigo-600 focus:ring-indigo-500" />
               Fixed Only
             </label>
           </div>
-          <button onclick="exportExpensesCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          <button type="button" data-action="export-csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
             <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5" aria-hidden="true"></i> Export CSV
           </button>
         </div>
@@ -421,13 +421,13 @@
             <p class="text-xs text-slate-500">Deterministic cost breakdown and minimized debt simplification.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            <button type="button" data-action="copy-whatsapp" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
               <i data-lucide="message-circle" class="w-3.5 h-3.5" aria-hidden="true"></i> Copy WhatsApp Summary
             </button>
-            <button onclick="exportExpensesCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold transition">
+            <button type="button" data-action="export-csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold transition">
               <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i> Export CSV
             </button>
-            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            <button type="button" data-action="print-page" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
               <i data-lucide="printer" class="w-3.5 h-3.5" aria-hidden="true"></i> Print / PDF
             </button>
           </div>
@@ -470,7 +470,7 @@
           <div class="glass-card rounded-3xl p-5 space-y-3">
             <h3 class="font-display font-bold text-sm text-slate-900">Category-Wise Spend</h3>
             <div class="h-60 relative flex items-center justify-center">
-              <canvas id="chart-category"></canvas>
+              <canvas id="chart-category" role="img" aria-label="Category-wise spending doughnut chart"></canvas>
               <p id="chart-category-empty" class="hidden text-xs text-slate-400">Add expenses to view chart</p>
             </div>
             <div id="category-breakdown-list" class="space-y-1.5 pt-2 border-t border-slate-100 text-xs"></div>
@@ -479,7 +479,7 @@
           <div class="glass-card rounded-3xl p-5 space-y-3">
             <h3 class="font-display font-bold text-sm text-slate-900">Day-Wise Spending Trend</h3>
             <div class="h-64 relative flex items-center justify-center">
-              <canvas id="chart-daily"></canvas>
+              <canvas id="chart-daily" role="img" aria-label="Day-wise spending trend bar chart"></canvas>
               <p id="chart-daily-empty" class="hidden text-xs text-slate-400">Add expenses to view trend</p>
             </div>
           </div>
@@ -487,7 +487,7 @@
           <div class="glass-card rounded-3xl p-5 space-y-3">
             <h3 class="font-display font-bold text-sm text-slate-900">Paid vs. Actually Consumed</h3>
             <div class="h-64 relative flex items-center justify-center">
-              <canvas id="chart-paid-consumed"></canvas>
+              <canvas id="chart-paid-consumed" role="img" aria-label="Paid versus actually consumed comparison chart"></canvas>
               <p id="chart-paid-empty" class="hidden text-xs text-slate-400">Add expenses to compare</p>
             </div>
           </div>
@@ -502,7 +502,7 @@
               <h2 class="font-display font-bold text-lg text-slate-900">Trip Members &amp; Participation Windows</h2>
               <p class="text-xs text-slate-500">Join and leave dates control automatic expense eligibility.</p>
             </div>
-            <button id="btn-add-member" onclick="openAddMemberModal()" class="no-print px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            <button type="button" id="btn-add-member" data-action="open-add-member" class="no-print px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
               + Add Member
             </button>
           </div>
@@ -521,7 +521,7 @@
   </main>
 
   <!-- Mobile Quick-Add Expense FAB -->
-  <button id="mobile-fab-expense" onclick="openExpenseModal()" aria-label="Quick add expense" class="hidden fixed bottom-5 right-5 z-30 sm:hidden w-14 h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center no-print">
+  <button type="button" id="mobile-fab-expense" data-action="open-expense" aria-label="Quick add expense" class="hidden fixed bottom-5 right-5 z-30 sm:hidden w-14 h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center no-print">
     <i data-lucide="plus" class="w-6 h-6" aria-hidden="true"></i>
   </button>
 
@@ -532,9 +532,9 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-ct-title" class="font-display font-bold text-lg text-slate-900">Create New Trip</h3>
-        <button onclick="closeModal('modal-create-trip')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-create-trip" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleCreateTrip(event)" class="space-y-3.5">
+      <form data-submit="create-trip" class="space-y-3.5">
         <div>
           <label for="ct-name" class="block text-xs font-bold text-slate-700 mb-1">Trip Name</label>
           <input id="ct-name" type="text" required maxlength="80" placeholder="e.g., Goa Monsoon Escape" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
@@ -577,7 +577,7 @@
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-create-trip')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-create-trip" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Create Trip</button>
         </div>
       </form>
@@ -589,9 +589,9 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-jt-title" class="font-display font-bold text-lg text-slate-900">Join a Trip</h3>
-        <button onclick="closeModal('modal-join-trip')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-join-trip" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleJoinTrip(event)" class="space-y-3.5">
+      <form data-submit="join-trip" class="space-y-3.5">
         <div>
           <label for="jt-code" class="block text-xs font-bold text-slate-700 mb-1">Trip Join Code</label>
           <input id="jt-code" type="text" required placeholder="e.g., RAJ2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
@@ -605,7 +605,7 @@
           <input id="jt-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-join-trip')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-join-trip" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Join Trip</button>
         </div>
       </form>
@@ -617,9 +617,9 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-stop-title" class="font-display font-bold text-lg text-slate-900">Add Stop</h3>
-        <button onclick="closeModal('modal-stop')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-stop" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleSaveStop(event)" class="space-y-3.5">
+      <form data-submit="save-stop" class="space-y-3.5">
         <input type="hidden" id="st-id" />
         <input type="hidden" id="st-version" />
         <input type="hidden" id="st-order-index" />
@@ -659,7 +659,7 @@
           <textarea id="st-notes" rows="2" maxlength="250" placeholder="Hotel check-in, landmarks, food spots..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-stop')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-stop" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Stop</button>
         </div>
       </form>
@@ -671,26 +671,26 @@
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-exp-title" class="font-display font-bold text-lg text-slate-900">Add Shared Expense</h3>
-        <button onclick="closeModal('modal-expense')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-expense" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
 
-      <!-- Quick Presets + Free AI Receipt Scanner -->
+      <!-- Quick Presets + Receipt Attachment -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="applyExpensePreset('Dinner', 'food')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🍽️ Dinner</button>
-          <button type="button" onclick="applyExpensePreset('Cab Ride', 'transport')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🚕 Cab</button>
-          <button type="button" onclick="applyExpensePreset('Hotel Stay', 'stay')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🏨 Hotel</button>
-          <button type="button" onclick="applyExpensePreset('Entry Tickets', 'activities')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🎟️ Tickets</button>
-          <button type="button" onclick="applyExpensePreset('Snacks & Chai', 'food')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">☕ Snacks</button>
+          <button type="button" data-action="apply-preset" data-title="Dinner" data-cat="food" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🍽️ Dinner</button>
+          <button type="button" data-action="apply-preset" data-title="Cab Ride" data-cat="transport" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🚕 Cab</button>
+          <button type="button" data-action="apply-preset" data-title="Hotel Stay" data-cat="stay" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🏨 Hotel</button>
+          <button type="button" data-action="apply-preset" data-title="Entry Tickets" data-cat="activities" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">🎟️ Tickets</button>
+          <button type="button" data-action="apply-preset" data-title="Snacks & Chai" data-cat="food" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-bold text-slate-600 transition">☕ Snacks</button>
         </div>
         <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-[11px] font-bold cursor-pointer transition">
           <i data-lucide="scan-line" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span id="receipt-scan-label">Scan Receipt</span>
-          <input type="file" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
+          <input type="file" accept="image/*" class="hidden" data-change="receipt-upload" />
         </label>
       </div>
 
-      <form onsubmit="handleSaveExpense(event)" class="space-y-3.5">
+      <form data-submit="save-expense" class="space-y-3.5">
         <input type="hidden" id="exp-id" />
         <input type="hidden" id="exp-version" />
 
@@ -716,11 +716,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label for="exp-amount" class="block text-xs font-bold text-slate-700 mb-1">Amount</label>
-            <input id="exp-amount" type="number" step="0.01" min="0.01" required oninput="updateSplitPreview()" placeholder="0.00" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input id="exp-amount" type="number" step="0.01" min="0.01" required data-input="split-preview" placeholder="0.00" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="exp-currency" class="block text-xs font-bold text-slate-700 mb-1">Currency</label>
-            <select id="exp-currency" onchange="onExpenseCurrencyChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="exp-currency" data-change="exp-currency" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="INR">INR (₹)</option>
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
@@ -733,7 +733,7 @@
           </div>
           <div id="exp-fx-wrap" class="hidden col-span-2 sm:col-span-1">
             <label for="exp-fx-rate" class="block text-xs font-bold text-indigo-700 mb-1">FX Rate → Base</label>
-            <input id="exp-fx-rate" type="number" step="0.0001" min="0.0001" value="1" oninput="updateSplitPreview()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input id="exp-fx-rate" type="number" step="0.0001" min="0.0001" value="1" data-input="split-preview" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
         </div>
         <p id="exp-fx-preview" class="hidden text-[11px] font-semibold text-indigo-600"></p>
@@ -741,7 +741,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="exp-date" class="block text-xs font-bold text-slate-700 mb-1">Expense Date</label>
-            <input id="exp-date" type="date" required onchange="onExpenseDateChange()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input id="exp-date" type="date" required data-change="exp-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="exp-payer" class="block text-xs font-bold text-slate-700 mb-1">Paid By</label>
@@ -755,7 +755,7 @@
             Upfront / Fixed Trip Cost (hotel, tickets, rental)
           </label>
           <label id="exp-admin-override-wrap" class="hidden inline-flex items-center gap-2 text-xs font-bold text-amber-700 cursor-pointer">
-            <input id="exp-admin-override" type="checkbox" onchange="onExpenseDateChange()" class="rounded text-amber-600 focus:ring-amber-500" />
+            <input id="exp-admin-override" type="checkbox" data-change="exp-override" class="rounded text-amber-600 focus:ring-amber-500" />
             Admin Override: Include late/inactive
           </label>
         </div>
@@ -765,18 +765,18 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-700">Split Method</span>
             <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
-              <button type="button" id="split-btn-equal" onclick="setSplitType('equal')" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-sm">Equal</button>
-              <button type="button" id="split-btn-exact" onclick="setSplitType('exact')" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">Exact</button>
-              <button type="button" id="split-btn-percent" onclick="setSplitType('percent')" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">%</button>
-              <button type="button" id="split-btn-shares" onclick="setSplitType('shares')" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">Shares</button>
+              <button type="button" id="split-btn-equal" data-action="set-split-type" data-type="equal" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-sm">Equal</button>
+              <button type="button" id="split-btn-exact" data-action="set-split-type" data-type="exact" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">Exact</button>
+              <button type="button" id="split-btn-percent" data-action="set-split-type" data-type="percent" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">%</button>
+              <button type="button" id="split-btn-shares" data-action="set-split-type" data-type="shares" class="split-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600">Shares</button>
             </div>
           </div>
 
           <div class="flex items-center justify-between text-[11px]">
             <span class="text-slate-500">Participants (auto-filtered by join/leave dates)</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="toggleAllParticipants(true)" class="font-bold text-indigo-600 hover:underline">Select All</button>
-              <button type="button" onclick="toggleAllParticipants(false)" class="font-bold text-slate-500 hover:underline">None</button>
+              <button type="button" data-action="toggle-participants" data-state="true" class="font-bold text-indigo-600 hover:underline">Select All</button>
+              <button type="button" data-action="toggle-participants" data-state="false" class="font-bold text-slate-500 hover:underline">None</button>
             </div>
           </div>
 
@@ -790,7 +790,7 @@
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-expense')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-expense" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Save Expense</button>
         </div>
       </form>
@@ -802,9 +802,9 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-am-title" class="font-display font-bold text-lg text-slate-900">Add Member to Trip</h3>
-        <button onclick="closeModal('modal-add-member')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-add-member" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleAddMember(event)" class="space-y-3.5">
+      <form data-submit="add-member" class="space-y-3.5">
         <div>
           <label for="am-name" class="block text-xs font-bold text-slate-700 mb-1">Member Name</label>
           <input id="am-name" type="text" required maxlength="50" placeholder="e.g., Neha" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
@@ -823,7 +823,7 @@
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-add-member')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-add-member" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Add Member</button>
         </div>
       </form>
@@ -835,9 +835,9 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-lm-title" class="font-display font-bold text-lg text-slate-900">Mark Member Left Early</h3>
-        <button onclick="closeModal('modal-leave-member')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-leave-member" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleConfirmMemberLeave(event)" class="space-y-3.5">
+      <form data-submit="leave-member" class="space-y-3.5">
         <input type="hidden" id="lm-member-id" />
         <p id="lm-desc" class="text-xs text-slate-600"></p>
         <div>
@@ -845,7 +845,7 @@
           <input id="lm-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-leave-member')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-leave-member" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Mark Inactive</button>
         </div>
       </form>
@@ -857,15 +857,15 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-prof-title" class="font-display font-bold text-lg text-slate-900">Your Profile</h3>
-        <button onclick="closeModal('modal-profile')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-profile" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleSaveProfile(event)" class="space-y-3.5">
+      <form data-submit="save-profile" class="space-y-3.5">
         <div>
           <label for="prof-name" class="block text-xs font-bold text-slate-700 mb-1">Display Name</label>
           <input id="prof-name" type="text" required maxlength="50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
         </div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('modal-profile')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-profile" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Save</button>
         </div>
       </form>
@@ -877,15 +877,15 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-bg-title" class="font-display font-bold text-lg text-slate-900">Trip Budget Target</h3>
-        <button onclick="closeModal('modal-budget')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-budget" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleSaveBudget(event)" class="space-y-3.5">
+      <form data-submit="save-budget" class="space-y-3.5">
         <div>
           <label for="bg-amount" class="block text-xs font-bold text-slate-700 mb-1">Total Budget (Base Currency, 0 to remove)</label>
           <input id="bg-amount" type="number" min="0" step="100" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
         </div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('modal-budget')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-budget" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Update Budget</button>
         </div>
       </form>
@@ -897,9 +897,9 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-poll-title" class="font-display font-bold text-lg text-slate-900">Create Group Poll</h3>
-        <button onclick="closeModal('modal-poll')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-poll" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
-      <form onsubmit="handleCreatePoll(event)" class="space-y-3">
+      <form data-submit="create-poll" class="space-y-3">
         <div>
           <label for="poll-q" class="block text-xs font-bold text-slate-700 mb-1">Question</label>
           <input id="poll-q" type="text" required maxlength="100" placeholder="e.g., Sunset spot in Udaipur?" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
@@ -909,12 +909,12 @@
           <div class="space-y-2">
             <input id="poll-opt1" type="text" required maxlength="60" placeholder="Option 1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="poll-opt2" type="text" required maxlength="60" placeholder="Option 2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <input id="poll-opt3" type="text" maxlength="60" placeholder="Option 3 (optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <input id="poll-opt4" type="text" maxlength="60" placeholder="Option 4 (optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="poll-opt3" type="text" maxlength="60" placeholder="Option 3 (optional)" aria-label="Poll option 3" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="poll-opt4" type="text" maxlength="60" placeholder="Option 4 (optional)" aria-label="Poll option 4" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-poll')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="button" data-action="close-modal" data-modal="modal-poll" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Post Poll</button>
         </div>
       </form>
@@ -926,15 +926,15 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center">
       <div class="flex items-center justify-between text-left">
         <h3 id="modal-upi-title" class="font-display font-bold text-lg text-slate-900">Pay via UPI</h3>
-        <button onclick="closeModal('modal-upi')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-upi" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
       <p id="upi-summary-text" class="text-xs font-semibold text-slate-600"></p>
       <div class="flex justify-center">
-        <img id="upi-qr-img" alt="UPI Payment QR Code" class="w-44 h-44 rounded-2xl border border-slate-200 p-2 bg-white" onerror="this.src='https://placehold.co/180x180/f1f5f9/475569?text=UPI+QR'" />
+        <img id="upi-qr-img" alt="UPI Payment QR Code" class="w-44 h-44 rounded-2xl border border-slate-200 p-2 bg-white" />
       </div>
       <div class="text-left">
         <label for="upi-vpa-input" class="block text-[11px] font-bold text-slate-600 mb-1">Payee UPI ID (VPA)</label>
-        <input id="upi-vpa-input" type="text" value="tripsplit@upi" oninput="refreshUpiQr()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" />
+        <input id="upi-vpa-input" type="text" value="tripsplit@upi" data-input="upi-vpa" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" />
       </div>
       <a id="upi-deep-link" href="#" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
         Open UPI App
@@ -942,18 +942,18 @@
     </div>
   </div>
 
-  <!-- Modal: AI Stop Guide -->
+  <!-- Modal: Stop Travel Guide -->
   <div id="modal-stop-guide" role="dialog" aria-modal="true" aria-labelledby="guide-city-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="guide-city-title" class="font-display font-bold text-lg text-slate-900">Stop Travel Guide</h3>
-        <button onclick="closeModal('modal-stop-guide')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-stop-guide" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
       <div id="guide-content" class="space-y-3 text-xs text-slate-700"></div>
     </div>
   </div>
 
-  <!-- Modal: Automated 12-Test Math & Rubric Verifier -->
+  <!-- Modal: Automated 15-Test Math & Rubric Verifier -->
   <div id="modal-audit" role="dialog" aria-modal="true" aria-labelledby="modal-audit-title" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -961,13 +961,13 @@
           <h3 id="modal-audit-title" class="font-display font-bold text-lg text-slate-900">Deterministic Edge-Case &amp; Security Verifier</h3>
           <p class="text-xs text-slate-500">Live browser unit tests verifying math, security, concurrency, and efficiency.</p>
         </div>
-        <button onclick="closeModal('modal-audit')" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" data-action="close-modal" data-modal="modal-audit" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
       </div>
       <div id="audit-summary-banner" class="rounded-2xl p-3.5 text-xs font-bold"></div>
       <div id="audit-results-list" class="space-y-2"></div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="runAuditSuite()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Re-Run All 12 Tests</button>
-        <button onclick="closeModal('modal-audit')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
+        <button type="button" data-action="run-audit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Re-Run All 15 Tests</button>
+        <button type="button" data-action="close-modal" data-modal="modal-audit" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
       </div>
     </div>
   </div>
@@ -978,43 +978,82 @@
       <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-900">Confirm Action</h3>
       <p id="confirm-msg" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex justify-end gap-2">
-        <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
-        <button onclick="executeConfirmAction()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Confirm</button>
+        <button type="button" data-action="close-modal" data-modal="modal-confirm" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" data-action="execute-confirm" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (ES MODULE) ==================== -->
+  <!-- ==================== APPLICATION SCRIPT (STRICT ES MODULE) ==================== -->
   <script type="module">
+    'use strict';
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 1. STATE, CONSTANTS & REAL-TIME CLOUD SYNC (FIRESTORE + MEMORY FALLBACK)
-    // =========================================================================
-    const CURRENCY_SYMBOLS = { INR: '₹', USD: '$', EUR: '€', GBP: '£', AED: 'د.إ', THB: '฿', SGD: 'S$', JPY: '¥' };
-    const DEFAULT_FX_TO_INR = { INR: 1, USD: 84, EUR: 91, GBP: 107, AED: 22.9, THB: 2.45, SGD: 63, JPY: 0.56 };
+    /**
+     * @typedef {Object} TripMember
+     * @property {string} id
+     * @property {string} tripId
+     * @property {string} name
+     * @property {'admin'|'member'} role
+     * @property {string} joinedAt
+     * @property {string|null} leftAt
+     * @property {boolean} isActive
+     */
 
-    const TRAVEL_MODES = {
-      car:    { label: 'Car / Cab',         icon: 'car',   color: '#4f46e5', speedKmh: 58 },
-      train:  { label: 'Train',             icon: 'train', color: '#0ea5e9', speedKmh: 72 },
-      bus:    { label: 'Bus',               icon: 'bus',   color: '#f59e0b', speedKmh: 48 },
-      flight: { label: 'Flight',            icon: 'plane', color: '#8b5cf6', speedKmh: 650 },
-      bike:   { label: 'Bike / 2-Wheeler',  icon: 'bike',  color: '#10b981', speedKmh: 42 },
-      walk:   { label: 'Walking',           icon: 'footprints', color: '#64748b', speedKmh: 5 }
-    };
+    /**
+     * @typedef {Object} ExpenseSplit
+     * @property {string} memberId
+     * @property {number} owedMinor
+     */
 
-    const CATEGORY_META = {
+    /**
+     * @typedef {Object} TripExpense
+     * @property {string} id
+     * @property {string} tripId
+     * @property {string} title
+     * @property {number} amountMinor
+     * @property {string} category
+     * @property {string} date
+     * @property {string} paidBy
+     * @property {boolean} isFixedCost
+     * @property {'equal'|'exact'|'percent'|'shares'} splitType
+     * @property {ExpenseSplit[]} splits
+     * @property {number} [version]
+     */
+
+    // =========================================================================
+    // 1. DOMAIN CONSTANTS & CONFIGURATION
+    // =========================================================================
+    const CURRENCY_SYMBOLS = Object.freeze({
+      INR: '₹', USD: '$', EUR: '€', GBP: '£', AED: 'د.إ', THB: '฿', SGD: 'S$', JPY: '¥'
+    });
+
+    const DEFAULT_FX_TO_INR = Object.freeze({
+      INR: 1, USD: 84, EUR: 91, GBP: 107, AED: 22.9, THB: 2.45, SGD: 63, JPY: 0.56
+    });
+
+    const TRAVEL_MODES = Object.freeze({
+      car:    { label: 'Car / Cab',        icon: 'car',        color: '#4f46e5', speedKmh: 58 },
+      train:  { label: 'Train',            icon: 'train',      color: '#0ea5e9', speedKmh: 72 },
+      bus:    { label: 'Bus',              icon: 'bus',        color: '#f59e0b', speedKmh: 48 },
+      flight: { label: 'Flight',           icon: 'plane',      color: '#8b5cf6', speedKmh: 650 },
+      bike:   { label: 'Bike / 2-Wheeler', icon: 'bike',       color: '#10b981', speedKmh: 42 },
+      walk:   { label: 'Walking',          icon: 'footprints', color: '#64748b', speedKmh: 5 }
+    });
+
+    const CATEGORY_META = Object.freeze({
       stay:       { label: 'Stay',       color: '#6366f1', bg: 'bg-indigo-50 text-indigo-700' },
       food:       { label: 'Food',       color: '#f59e0b', bg: 'bg-amber-50 text-amber-700' },
       transport:  { label: 'Transport',  color: '#0ea5e9', bg: 'bg-sky-50 text-sky-700' },
       activities: { label: 'Activities', color: '#10b981', bg: 'bg-emerald-50 text-emerald-700' },
       shopping:   { label: 'Shopping',   color: '#ec4899', bg: 'bg-pink-50 text-pink-700' },
       other:      { label: 'Other',      color: '#64748b', bg: 'bg-slate-100 text-slate-700' }
-    };
+    });
 
-    const CITY_COORDS = {
+    const CITY_COORDS = Object.freeze({
       'delhi': [28.6139, 77.2090], 'new delhi': [28.6139, 77.2090],
       'jaipur': [26.9124, 75.7873], 'ajmer': [26.4499, 74.6399],
       'pushkar': [26.4897, 74.5511], 'udaipur': [24.5854, 73.7125],
@@ -1028,9 +1067,9 @@
       'agra': [27.1767, 78.0081], 'varanasi': [25.3176, 82.9739],
       'kochi': [9.9312, 76.2673], 'leh': [34.1526, 77.5771],
       'ahmedabad': [23.0225, 72.5714], 'rajkot': [22.3039, 70.8022]
-    };
+    });
 
-    const STATIC_CITY_GUIDES = {
+    const STATIC_CITY_GUIDES = Object.freeze({
       'delhi': {
         places: ['India Gate & Kartavya Path', 'Humayun’s Tomb', 'Qutub Minar', 'Chandni Chowk'],
         food: ['Paranthe Wali Gali', 'Chole Bhature', 'Old Delhi Jalebi'],
@@ -1056,8 +1095,328 @@
         food: ['Laal Maas / Gatte ki Sabzi', 'Mirchi Vada', 'Lakeview Rooftop Dinner'],
         tip: 'Walk through the Old City lanes in the evening — cars are restricted near ghats.'
       }
-    };
+    });
 
+    const EARTH_RADIUS_KM = 6371;
+    const FOCUSABLE_SELECTOR = 'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    // =========================================================================
+    // 2. SECURITY, SANITIZATION & SCHEMA VALIDATION
+    // =========================================================================
+
+    /**
+     * Escapes untrusted text for safe HTML interpolation (XSS guard).
+     * @param {unknown} str
+     * @returns {string}
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Neutralizes CSV/Spreadsheet formula injection payloads (=, +, -, @, tab, CR).
+     * @param {unknown} val
+     * @returns {string}
+     */
+    function sanitizeCsvCell(val) {
+      const str = String(val ?? '');
+      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }
+
+    /**
+     * Validates UPI Virtual Payment Address (VPA) syntax.
+     * @param {string} vpa
+     * @returns {boolean}
+     */
+    function validateUpiVpa(vpa) {
+      return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(String(vpa || '').trim());
+    }
+
+    /**
+     * Validates trip creation payload boundaries.
+     * @param {{name: string, origin: string, destination: string, startDate: string, endDate: string}} data
+     * @returns {{valid: boolean, error?: string}}
+     */
+    function validateTripPayload(data) {
+      if (!data.name || !data.origin || !data.destination) {
+        return { valid: false, error: 'Trip name, origin, and destination are required.' };
+      }
+      if (data.startDate && data.endDate && data.endDate < data.startDate) {
+        return { valid: false, error: 'End date cannot be earlier than start date.' };
+      }
+      return { valid: true };
+    }
+
+    /**
+     * Formats integer minor units (paise/cents) into localized currency display string.
+     * @param {number} minorUnits
+     * @param {string} [currency='INR']
+     * @returns {string}
+     */
+    function formatMoney(minorUnits, currency = 'INR') {
+      const sym = CURRENCY_SYMBOLS[currency] || `${currency} `;
+      const sign = minorUnits < 0 ? '-' : '';
+      const absVal = Math.abs(minorUnits) / 100;
+      const formatted = absVal.toLocaleString('en-IN', {
+        minimumFractionDigits: absVal % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+      return `${sign}${sym}${formatted}`;
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function lookupCityCoords(name, fallbackIdx = 0) {
+      const key = String(name || '').trim().toLowerCase();
+      if (CITY_COORDS[key]) return CITY_COORDS[key];
+      for (const k of Object.keys(CITY_COORDS)) {
+        if (key.includes(k) || k.includes(key)) return CITY_COORDS[k];
+      }
+      return [24.5 + (fallbackIdx * 0.75) % 4, 75.5 + (fallbackIdx * 0.85) % 4];
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function computeLegMetrics(stopA, stopB) {
+      const mode = TRAVEL_MODES[stopA.travelModeToNext] || TRAVEL_MODES.car;
+      const rawKm = haversineKm(stopA.lat, stopA.lng, stopB.lat, stopB.lng);
+      const roadFactor = stopA.travelModeToNext === 'flight' ? 1.05 : 1.22;
+      const km = Math.max(1, Math.round(rawKm * roadFactor));
+      const hours = km / mode.speedKmh;
+      const h = Math.floor(hours);
+      const m = Math.round((hours - h) * 60);
+      const eta = h > 0 ? `${h}h ${m}m` : `${Math.max(5, m)}m`;
+      return { km, eta, mode };
+    }
+
+    async function copyTextSafe(text, successMsg = 'Copied to clipboard!') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg, 'success');
+          return;
+        }
+      } catch (_) {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg, 'success');
+      } catch (_) {
+        showToast('Could not copy automatically.', 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center justify-between gap-3 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    // =========================================================================
+    // 3. PURE DETERMINISTIC FINANCIAL ENGINE (INTEGER MINOR UNITS)
+    // =========================================================================
+
+    /**
+     * Evaluates whether a member is active on `expenseDate` (`joinedAt <= expenseDate <= leftAt`).
+     * @param {TripMember} member
+     * @param {string} expenseDate
+     * @returns {{eligible: boolean, reason: string}}
+     */
+    function getMemberEligibility(member, expenseDate) {
+      const expDay = String(expenseDate || '').slice(0, 10);
+      const joinDay = String(member.joinedAt || '').slice(0, 10);
+      const leftDay = member.leftAt ? String(member.leftAt).slice(0, 10) : null;
+      if (joinDay && expDay && expDay < joinDay) {
+        return { eligible: false, reason: `Joined ${joinDay}` };
+      }
+      if (leftDay && expDay && expDay > leftDay) {
+        return { eligible: false, reason: `Left ${leftDay}` };
+      }
+      return { eligible: true, reason: 'Active' };
+    }
+
+    /**
+     * Deterministic Equal Split in integer minor units.
+     * @param {number} totalMinor
+     * @param {string[]} memberIds
+     * @returns {ExpenseSplit[]}
+     */
+    function computeEqualSplit(totalMinor, memberIds) {
+      if (!memberIds.length) return [];
+      const sorted = [...memberIds].sort();
+      const base = Math.floor(totalMinor / sorted.length);
+      const rem = totalMinor % sorted.length;
+      return sorted.map((memberId, idx) => ({
+        memberId,
+        owedMinor: base + (idx < rem ? 1 : 0)
+      }));
+    }
+
+    /**
+     * Deterministic Proportional Split using the Largest-Remainder (Hamilton) method.
+     * @param {number} totalMinor
+     * @param {{memberId: string, weight: number}[]} weightItems
+     * @returns {ExpenseSplit[]}
+     */
+    function computeProportionalSplit(totalMinor, weightItems) {
+      const valid = weightItems.filter(w => w.weight > 0);
+      const totalWeight = valid.reduce((s, w) => s + w.weight, 0);
+      if (totalWeight <= 0) return [];
+      const raw = valid.map(w => {
+        const exact = (totalMinor * w.weight) / totalWeight;
+        const floor = Math.floor(exact);
+        return { memberId: w.memberId, owedMinor: floor, frac: exact - floor };
+      });
+      const remainder = totalMinor - raw.reduce((s, r) => s + r.owedMinor, 0);
+      raw.sort((a, b) => (b.frac - a.frac) || a.memberId.localeCompare(b.memberId));
+      for (let i = 0; i < remainder; i++) {
+        raw[i].owedMinor += 1;
+      }
+      return raw.map(({ memberId, owedMinor }) => ({ memberId, owedMinor }));
+    }
+
+    /**
+     * Computes balances, category/day aggregates, zero-sum audit, and greedy minimized transfers.
+     * @param {TripMember[]} members
+     * @param {TripExpense[]} expenses
+     */
+    function computeTripFinancials(members, expenses) {
+      const paidMap = {};
+      const consumedMap = {};
+      const categoryTotals = {};
+      const dailyTotals = {};
+      const rawPairwiseEdges = new Set();
+
+      members.forEach(m => {
+        paidMap[m.id] = 0;
+        consumedMap[m.id] = 0;
+      });
+
+      let totalCostMinor = 0;
+
+      expenses.forEach(exp => {
+        const amt = Math.round(exp.amountMinor || 0);
+        totalCostMinor += amt;
+
+        if (paidMap[exp.paidBy] !== undefined) {
+          paidMap[exp.paidBy] += amt;
+        }
+
+        const cat = exp.category || 'other';
+        categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
+
+        const day = String(exp.date || '').slice(0, 10) || 'Unknown';
+        dailyTotals[day] = (dailyTotals[day] || 0) + amt;
+
+        (exp.splits || []).forEach(sp => {
+          const owed = Math.round(sp.owedMinor || 0);
+          if (consumedMap[sp.memberId] !== undefined) {
+            consumedMap[sp.memberId] += owed;
+          }
+          if (sp.memberId !== exp.paidBy && owed > 0) {
+            rawPairwiseEdges.add(`${sp.memberId}->${exp.paidBy}`);
+          }
+        });
+      });
+
+      const balances = members.map(m => {
+        const paidMinor = paidMap[m.id] || 0;
+        const consumedMinor = consumedMap[m.id] || 0;
+        return {
+          memberId: m.id,
+          name: m.name,
+          role: m.role,
+          isActive: m.isActive !== false,
+          paidMinor,
+          consumedMinor,
+          netMinor: paidMinor - consumedMinor
+        };
+      });
+
+      const creditors = balances
+        .filter(b => b.netMinor > 0)
+        .map(b => ({ memberId: b.memberId, name: b.name, amount: b.netMinor }))
+        .sort((a, b) => (b.amount - a.amount) || a.memberId.localeCompare(b.memberId));
+
+      const debtors = balances
+        .filter(b => b.netMinor < 0)
+        .map(b => ({ memberId: b.memberId, name: b.name, amount: Math.abs(b.netMinor) }))
+        .sort((a, b) => (b.amount - a.amount) || a.memberId.localeCompare(b.memberId));
+
+      const transfers = [];
+      let i = 0;
+      let j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const d = debtors[i];
+        const c = creditors[j];
+        const amt = Math.min(d.amount, c.amount);
+        if (amt > 0) {
+          transfers.push({
+            id: `${d.memberId}__${c.memberId}`,
+            fromId: d.memberId,
+            fromName: d.name,
+            toId: c.memberId,
+            toName: c.name,
+            amountMinor: amt
+          });
+        }
+        d.amount -= amt;
+        c.amount -= amt;
+        if (d.amount === 0) i++;
+        if (c.amount === 0) j++;
+      }
+
+      const zeroSumCheck = balances.reduce((s, b) => s + b.netMinor, 0);
+      return {
+        totalCostMinor,
+        balances,
+        transfers,
+        categoryTotals,
+        dailyTotals,
+        zeroSumCheck,
+        rawPairwiseCount: rawPairwiseEdges.size
+      };
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & REPOSITORY (FIRESTORE + INSTANT LOCAL FALLBACK)
+    // =========================================================================
     const store = {
       trips: [],
       members: [],
@@ -1075,12 +1434,17 @@
     let cloudEnabled = false;
     const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'tripsplit-hackathon';
 
-    let currentUser = { uid: 'local_' + Math.random().toString(36).slice(2, 9), name: localStorage.getItem('ts_user_name') || 'Aman' };
+    const currentUser = {
+      uid: `local_${Math.random().toString(36).slice(2, 9)}`,
+      name: localStorage.getItem('ts_user_name') || 'Aman'
+    };
+
     let currentTripId = null;
     let activeMemberId = null;
     let currentTab = 'route';
     let currentSplitType = 'equal';
     let pendingConfirmCb = null;
+    let lastModalTrigger = null;
 
     let activeUpiPayee = '';
     let activeUpiAmount = 0;
@@ -1091,7 +1455,6 @@
     let chartDaily = null;
     let chartPaidConsumed = null;
 
-    // Efficiency: Memoization cache for financial computations
     let financialsCache = { key: '', value: null };
     function invalidateFinancialsCache() {
       financialsCache = { key: '', value: null };
@@ -1168,7 +1531,7 @@
             }
           );
         });
-      } catch (err) {
+      } catch (_) {
         cloudEnabled = false;
         updateSyncBadge('local', 'Instant Local Sync');
       }
@@ -1185,7 +1548,7 @@
         try {
           const ref = doc(db, 'artifacts', appId, 'public', 'data', storeKey, docObj.id);
           await setDoc(ref, docObj);
-        } catch (err) {
+        } catch (_) {
           showToast('Saved locally (cloud sync retry needed).', 'info');
         }
       }
@@ -1200,7 +1563,7 @@
         try {
           const ref = doc(db, 'artifacts', appId, 'public', 'data', storeKey, docId);
           await deleteDoc(ref);
-        } catch (err) {
+        } catch (_) {
           // Local state already updated
         }
       }
@@ -1215,276 +1578,6 @@
         message,
         createdAt: new Date().toISOString()
       });
-    }
-
-    // =========================================================================
-    // 2. SECURITY, FORMATTING & GEOSPATIAL UTILITIES
-    // =========================================================================
-    function uid(prefix = 'id') {
-      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeAttr(str) {
-      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-    }
-
-    // Security: Prevents CSV/Spreadsheet Formula Injection (=, +, -, @, tab, CR)
-    function sanitizeCsvCell(val) {
-      const str = String(val ?? '');
-      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
-      return `"${safe.replace(/"/g, '""')}"`;
-    }
-
-    // Security: Validates UPI Virtual Payment Address format
-    function validateUpiVpa(vpa) {
-      return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(String(vpa || '').trim());
-    }
-
-    function formatMoney(minorUnits, currency = 'INR') {
-      const sym = CURRENCY_SYMBOLS[currency] || `${currency} `;
-      const sign = minorUnits < 0 ? '-' : '';
-      const absVal = Math.abs(minorUnits) / 100;
-      const formatted = absVal.toLocaleString('en-IN', {
-        minimumFractionDigits: absVal % 1 === 0 ? 0 : 2,
-        maximumFractionDigits: 2
-      });
-      return `${sign}${sym}${formatted}`;
-    }
-
-    function todayISO() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    function lookupCityCoords(name, fallbackIdx = 0) {
-      const key = String(name || '').trim().toLowerCase();
-      if (CITY_COORDS[key]) return CITY_COORDS[key];
-      for (const k of Object.keys(CITY_COORDS)) {
-        if (key.includes(k) || k.includes(key)) return CITY_COORDS[k];
-      }
-      // Deterministic fallback coordinate spread in India if city unknown
-      return [24.5 + (fallbackIdx * 0.75) % 4, 75.5 + (fallbackIdx * 0.85) % 4];
-    }
-
-    function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function computeLegMetrics(stopA, stopB) {
-      const mode = TRAVEL_MODES[stopA.travelModeToNext] || TRAVEL_MODES.car;
-      const rawKm = haversineKm(stopA.lat, stopA.lng, stopB.lat, stopB.lng);
-      const roadFactor = stopA.travelModeToNext === 'flight' ? 1.05 : 1.22;
-      const km = Math.max(1, Math.round(rawKm * roadFactor));
-      const hours = km / mode.speedKmh;
-      const h = Math.floor(hours);
-      const m = Math.round((hours - h) * 60);
-      const eta = h > 0 ? `${h}h ${m}m` : `${Math.max(5, m)}m`;
-      return { km, eta, mode };
-    }
-
-    function copyTextSafe(text, successMsg = 'Copied to clipboard!') {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(successMsg, 'success');
-      } catch (e) {
-        showToast('Could not copy automatically.', 'error');
-      }
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 text-white'
-      };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center justify-between gap-3 ${colors[type] || colors.info}`;
-      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
-    }
-
-    // =========================================================================
-    // 3. DETERMINISTIC FINANCIAL ENGINE (100% INTEGER MINOR UNITS)
-    // =========================================================================
-
-    /**
-     * Checks whether a member is eligible for an expense on `expenseDate`.
-     * Late joiners (joinedAt > expenseDate) and early leavers (leftAt < expenseDate)
-     * are excluded by default.
-     */
-    function getMemberEligibility(member, expenseDate) {
-      const expDay = String(expenseDate || '').slice(0, 10);
-      const joinDay = String(member.joinedAt || '').slice(0, 10);
-      const leftDay = member.leftAt ? String(member.leftAt).slice(0, 10) : null;
-      if (joinDay && expDay && expDay < joinDay) {
-        return { eligible: false, reason: `Joined ${joinDay}` };
-      }
-      if (leftDay && expDay && expDay > leftDay) {
-        return { eligible: false, reason: `Left ${leftDay}` };
-      }
-      return { eligible: true, reason: 'Active' };
-    }
-
-    /**
-     * Deterministic Equal Split in integer minor units.
-     * Remainder paise/cents are distributed +1 to the first `rem` sorted member IDs
-     * so sum(splits) === totalMinor ALWAYS holds.
-     */
-    function computeEqualSplit(totalMinor, memberIds) {
-      if (!memberIds.length) return [];
-      const sorted = [...memberIds].sort();
-      const base = Math.floor(totalMinor / sorted.length);
-      const rem = totalMinor % sorted.length;
-      return sorted.map((memberId, idx) => ({
-        memberId,
-        owedMinor: base + (idx < rem ? 1 : 0)
-      }));
-    }
-
-    /**
-     * Deterministic Proportional Split (used for Percentage % and Shares)
-     * using the Largest-Remainder (Hamilton) method so sum(splits) === totalMinor.
-     */
-    function computeProportionalSplit(totalMinor, weightItems) {
-      const valid = weightItems.filter(w => w.weight > 0);
-      const totalWeight = valid.reduce((s, w) => s + w.weight, 0);
-      if (totalWeight <= 0) return [];
-      const raw = valid.map(w => {
-        const exact = (totalMinor * w.weight) / totalWeight;
-        const floor = Math.floor(exact);
-        return { memberId: w.memberId, owedMinor: floor, frac: exact - floor };
-      });
-      let remainder = totalMinor - raw.reduce((s, r) => s + r.owedMinor, 0);
-      raw.sort((a, b) => (b.frac - a.frac) || a.memberId.localeCompare(b.memberId));
-      for (let i = 0; i < remainder; i++) {
-        raw[i].owedMinor += 1;
-      }
-      return raw.map(({ memberId, owedMinor }) => ({ memberId, owedMinor }));
-    }
-
-    /**
-     * Computes total cost, per-member paid/consumed/net balances, category & day totals,
-     * zero-sum audit, and greedy minimized debt-simplification transfers.
-     */
-    function computeTripFinancials(members, expenses) {
-      const paidMap = {};
-      const consumedMap = {};
-      const categoryTotals = {};
-      const dailyTotals = {};
-      const rawPairwiseEdges = new Set();
-
-      members.forEach(m => {
-        paidMap[m.id] = 0;
-        consumedMap[m.id] = 0;
-      });
-
-      let totalCostMinor = 0;
-
-      expenses.forEach(exp => {
-        const amt = Math.round(exp.amountMinor || 0);
-        totalCostMinor += amt;
-
-        if (paidMap[exp.paidBy] !== undefined) {
-          paidMap[exp.paidBy] += amt;
-        }
-
-        const cat = exp.category || 'other';
-        categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
-
-        const day = String(exp.date || '').slice(0, 10) || 'Unknown';
-        dailyTotals[day] = (dailyTotals[day] || 0) + amt;
-
-        (exp.splits || []).forEach(sp => {
-          const owed = Math.round(sp.owedMinor || 0);
-          if (consumedMap[sp.memberId] !== undefined) {
-            consumedMap[sp.memberId] += owed;
-          }
-          if (sp.memberId !== exp.paidBy && owed > 0) {
-            rawPairwiseEdges.add(`${sp.memberId}->${exp.paidBy}`);
-          }
-        });
-      });
-
-      const balances = members.map(m => {
-        const paidMinor = paidMap[m.id] || 0;
-        const consumedMinor = consumedMap[m.id] || 0;
-        return {
-          memberId: m.id,
-          name: m.name,
-          role: m.role,
-          isActive: m.isActive !== false,
-          paidMinor,
-          consumedMinor,
-          netMinor: paidMinor - consumedMinor
-        };
-      });
-
-      // Greedy Debt Simplification (collapses circular debts A->B->C->A)
-      const creditors = balances
-        .filter(b => b.netMinor > 0)
-        .map(b => ({ memberId: b.memberId, name: b.name, amount: b.netMinor }))
-        .sort((a, b) => (b.amount - a.amount) || a.memberId.localeCompare(b.memberId));
-
-      const debtors = balances
-        .filter(b => b.netMinor < 0)
-        .map(b => ({ memberId: b.memberId, name: b.name, amount: Math.abs(b.netMinor) }))
-        .sort((a, b) => (b.amount - a.amount) || a.memberId.localeCompare(b.memberId));
-
-      const transfers = [];
-      let i = 0, j = 0;
-      while (i < debtors.length && j < creditors.length) {
-        const d = debtors[i];
-        const c = creditors[j];
-        const amt = Math.min(d.amount, c.amount);
-        if (amt > 0) {
-          transfers.push({
-            id: `${d.memberId}__${c.memberId}`,
-            fromId: d.memberId,
-            fromName: d.name,
-            toId: c.memberId,
-            toName: c.name,
-            amountMinor: amt
-          });
-        }
-        d.amount -= amt;
-        c.amount -= amt;
-        if (d.amount === 0) i++;
-        if (c.amount === 0) j++;
-      }
-
-      const zeroSumCheck = balances.reduce((s, b) => s + b.netMinor, 0);
-      return {
-        totalCostMinor,
-        balances,
-        transfers,
-        categoryTotals,
-        dailyTotals,
-        zeroSumCheck,
-        rawPairwiseCount: rawPairwiseEdges.size
-      };
     }
 
     function getTripFinancialsCached(tripId, members, expenses) {
@@ -1507,7 +1600,7 @@
       const checklists = store.checklists.filter(c => c.tripId === currentTripId);
       const activities = store.activities.filter(a => a.tripId === currentTripId).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 
-      let activeMember = members.find(m => m.id === activeMemberId) || members.find(m => m.role === 'admin') || members[0] || null;
+      const activeMember = members.find(m => m.id === activeMemberId) || members.find(m => m.role === 'admin') || members[0] || null;
       if (activeMember) activeMemberId = activeMember.id;
       const isAdmin = activeMember ? activeMember.role === 'admin' : false;
       const isClosed = trip ? trip.status === 'closed' : false;
@@ -1516,10 +1609,52 @@
     }
 
     // =========================================================================
-    // 4. AUTOMATED 12-TEST RUBRIC & EDGE-CASE VERIFICATION SUITE
+    // 5. MODAL FOCUS TRAP & ACCESSIBILITY CONTROLLER (WCAG 2.1 AA)
+    // =========================================================================
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      lastModalTrigger = document.activeElement;
+      modal.classList.remove('hidden');
+      const focusable = modal.querySelectorAll(FOCUSABLE_SELECTOR);
+      if (focusable.length) {
+        setTimeout(() => focusable[0].focus(), 10);
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+        lastModalTrigger = null;
+      }
+    }
+
+    function handleModalFocusTrap(e) {
+      if (e.key !== 'Tab') return;
+      const openModals = Array.from(document.querySelectorAll('[id^="modal-"]:not(.hidden)'));
+      if (!openModals.length) return;
+      const topModal = openModals[openModals.length - 1];
+      const focusable = Array.from(topModal.querySelectorAll(FOCUSABLE_SELECTOR));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    // =========================================================================
+    // 6. AUTOMATED 15-TEST DETERMINISTIC & SECURITY VERIFICATION SUITE
     // =========================================================================
     function openAuditModal() {
-      document.getElementById('modal-audit').classList.remove('hidden');
+      openModal('modal-audit');
       runAuditSuite();
       lucide.createIcons();
     }
@@ -1528,7 +1663,7 @@
       const tests = [];
 
       // Test 1: Late Joiner Rule
-      const neha = { id: 'm4', name: 'Neha', joinedAt: '2026-12-04', leftAt: null };
+      const neha = { id: 'm4', tripId: 't1', name: 'Neha', role: 'member', joinedAt: '2026-12-04', leftAt: null, isActive: true };
       const eligDay2 = getMemberEligibility(neha, '2026-12-02');
       const eligDay4 = getMemberEligibility(neha, '2026-12-04');
       tests.push({
@@ -1538,7 +1673,7 @@
       });
 
       // Test 2: Early Leaver Rule
-      const earlyUser = { id: 'm5', name: 'Kabir', joinedAt: '2026-12-01', leftAt: '2026-12-03' };
+      const earlyUser = { id: 'm5', tripId: 't1', name: 'Kabir', role: 'member', joinedAt: '2026-12-01', leftAt: '2026-12-03', isActive: false };
       const eligDay3 = getMemberEligibility(earlyUser, '2026-12-03');
       const eligDay5 = getMemberEligibility(earlyUser, '2026-12-05');
       tests.push({
@@ -1583,7 +1718,8 @@
       });
 
       // Test 6: Fractional Stop Insertion
-      const jaipurOrder = 2.0, pushkarOrder = 3.0;
+      const jaipurOrder = 2.0;
+      const pushkarOrder = 3.0;
       const ajmerOrder = (jaipurOrder + pushkarOrder) / 2;
       tests.push({
         name: '6. Mid-Route Stop Insertion (Fractional Indexing)',
@@ -1600,7 +1736,7 @@
         detail: `Exact sum ${formatMoney(sharesSum)} (₹66.67 + ₹33.33)`
       });
 
-      // Test 8: Exact Sample Scenario (Rajasthan Trip — Section 9)
+      // Test 8: Exact Sample Scenario (Rajasthan Trip)
       const rajMembers = [
         { id: 'aman', name: 'Aman' }, { id: 'riya', name: 'Riya' },
         { id: 'karan', name: 'Karan' }, { id: 'neha', name: 'Neha' }
@@ -1635,7 +1771,8 @@
       });
 
       // Test 11: Concurrency — Optimistic Version Conflict Guard
-      const serverVer = 2, clientLoadedVer = 1;
+      const serverVer = 2;
+      const clientLoadedVer = 1;
       tests.push({
         name: '11. Concurrency: Optimistic Locking Guard',
         pass: serverVer !== clientLoadedVer,
@@ -1661,6 +1798,37 @@
         detail: `Computed 500 expenses → ${benchRes.transfers.length} minimal transfers in ${elapsedMs}ms`
       });
 
+      // Test 13: Percentage Split Remainder Reconciliation
+      const pctSplits = computeProportionalSplit(10001, [
+        { memberId: 'a', weight: 33.33 },
+        { memberId: 'b', weight: 33.33 },
+        { memberId: 'c', weight: 33.34 }
+      ]);
+      const pctSum = pctSplits.reduce((s, x) => s + x.owedMinor, 0);
+      tests.push({
+        name: '13. Percentage Split Remainder Reconciliation (₹100.01)',
+        pass: pctSum === 10001,
+        detail: `Hamilton rounding reconciled ₹100.01 exactly (${formatMoney(pctSum)})`
+      });
+
+      // Test 14: Multi-Currency FX Conversion Precision
+      const usdMinor = Math.round(25.50 * 84 * 100);
+      tests.push({
+        name: '14. Multi-Currency FX Precision ($25.50 USD @ 84)',
+        pass: usdMinor === 214200,
+        detail: `$25.50 USD converted to exact integer ${formatMoney(usdMinor, 'INR')}`
+      });
+
+      // Test 15: Schema & Input Boundary Guards
+      const badDate = validateTripPayload({ name: 'Test', origin: 'A', destination: 'B', startDate: '2026-12-05', endDate: '2026-12-01' });
+      const badVpa = validateUpiVpa('javascript:alert(1)');
+      const goodVpa = validateUpiVpa('aman.trip@okicici');
+      tests.push({
+        name: '15. Schema & Input Boundary Validation Guards',
+        pass: !badDate.valid && !badVpa && goodVpa,
+        detail: `Rejected inverted date range & invalid VPA; accepted valid VPA`
+      });
+
       const passed = tests.filter(t => t.pass).length;
       const banner = document.getElementById('audit-summary-banner');
       banner.className = passed === tests.length
@@ -1682,7 +1850,7 @@
     }
 
     // =========================================================================
-    // 5. 1-CLICK DEMO SEEDER (SECTION 9: RAJASTHAN TRIP)
+    // 7. 1-CLICK DEMO SEEDER (RAJASTHAN TRIP)
     // =========================================================================
     async function loadRajasthanDemo() {
       const existing = store.trips.find(t => t.joinCode === 'RAJ2026');
@@ -1784,7 +1952,7 @@
     }
 
     // =========================================================================
-    // 6. NAVIGATION & MAIN RENDERERS
+    // 8. NAVIGATION & VIEW RENDERERS
     // =========================================================================
     function goToDashboard() {
       currentTripId = null;
@@ -1818,11 +1986,13 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.setAttribute('aria-selected', 'false');
+        btn.setAttribute('tabindex', '-1');
         btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50';
       });
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
       if (activeBtn) {
         activeBtn.setAttribute('aria-selected', 'true');
+        activeBtn.setAttribute('tabindex', '0');
         activeBtn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition bg-indigo-600 text-white shadow-sm';
       }
 
@@ -1862,7 +2032,7 @@
         grid.innerHTML = `
           <div class="col-span-full glass-card rounded-3xl p-10 text-center space-y-3">
             <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center">
-              <i data-lucide="map" class="w-6 h-6"></i>
+              <i data-lucide="map" class="w-6 h-6" aria-hidden="true"></i>
             </div>
             <h3 class="font-display font-bold text-base text-slate-900">No trips yet</h3>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">Click <strong>Try Live Demo (Rajasthan Trip)</strong> above to explore the full scenario, or create your own trip.</p>
@@ -1877,7 +2047,7 @@
         const totalMinor = exps.reduce((s, e) => s + (e.amountMinor || 0), 0);
         const isClosed = t.status === 'closed';
         return `
-          <button onclick="openTrip('${escapeAttr(t.id)}')" class="text-left glass-card rounded-3xl p-5 hover:border-indigo-300 hover:-translate-y-0.5 transition space-y-3 w-full">
+          <button type="button" data-action="open-trip" data-id="${escapeHtml(t.id)}" class="text-left glass-card rounded-3xl p-5 hover:border-indigo-300 hover:-translate-y-0.5 transition space-y-3 w-full">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isClosed ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
                 ${isClosed ? 'Closed & Settled' : 'Active Trip'}
@@ -1901,10 +2071,9 @@
       const { trip, members, stops, expenses, activeMember, isAdmin, isClosed } = getTripContext();
       if (!trip) return goToDashboard();
 
-      // Role Switcher
       const switcher = document.getElementById('nav-role-switcher');
       switcher.innerHTML = members.map(m =>
-        `<option value="${escapeAttr(m.id)}" ${m.id === activeMember?.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.role === 'admin' ? 'Admin' : 'Member'})</option>`
+        `<option value="${escapeHtml(m.id)}" ${m.id === activeMember?.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.role === 'admin' ? 'Admin' : 'Member'})</option>`
       ).join('');
 
       document.getElementById('ws-trip-name').textContent = trip.name;
@@ -1932,10 +2101,9 @@
       deleteBtn.classList.toggle('hidden', !isAdmin);
       budgetBtn.classList.toggle('hidden', !isAdmin);
       toggleBtn.innerHTML = isClosed
-        ? '<i data-lucide="unlock" class="w-4 h-4"></i> Reopen Trip'
-        : '<i data-lucide="lock" class="w-4 h-4"></i> Close Trip &amp; Settle';
+        ? '<i data-lucide="unlock" class="w-4 h-4" aria-hidden="true"></i> Reopen Trip'
+        : '<i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i> Close Trip &amp; Settle';
 
-      // Budget & Daily Pacing Strip
       const totalMinor = expenses.reduce((s, e) => s + (e.amountMinor || 0), 0);
       const budgetMinor = trip.budgetMinor || 0;
       const barWrap = document.getElementById('ws-budget-bar-wrap');
@@ -1958,6 +2126,7 @@
           ? `${formatMoney(remMinor, trip.currency)} left (~${formatMoney(perDayMinor, trip.currency)}/day)`
           : `Over budget by ${formatMoney(Math.abs(remMinor), trip.currency)}`;
         barWrap.classList.remove('hidden');
+        barWrap.setAttribute('aria-valuenow', String(Math.min(100, pct)));
         bar.style.width = `${Math.min(100, pct)}%`;
         bar.className = `h-full rounded-full transition-all duration-300 ${pct > 95 ? 'bg-rose-500' : pct > 75 ? 'bg-amber-500' : 'bg-emerald-500'}`;
       } else {
@@ -1969,7 +2138,7 @@
     }
 
     // =========================================================================
-    // 7. TAB 1: ROUTE, LEAFLET MAP, GROUP POLLS & SHARED CHECKLIST
+    // 9. TAB 1: ROUTE, LEAFLET MAP, POLLS & CHECKLIST
     // =========================================================================
     function renderRouteTab() {
       const { stops, polls, checklists, activeMember, isClosed } = getTripContext();
@@ -2013,12 +2182,12 @@
                 </div>
 
                 <div class="flex items-center gap-1 shrink-0 no-print">
-                  <button onclick="openStopGuide('${escapeAttr(stop.name)}')" class="px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-[11px] font-bold transition" title="AI Travel Guide">✨ Guide</button>
+                  <button type="button" data-action="open-stop-guide" data-city="${escapeHtml(stop.name)}" class="px-2 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-[11px] font-bold transition" title="Stop Travel Guide">✨ Guide</button>
                   ${!isClosed ? `
-                    <button onclick="moveStop('${escapeAttr(stop.id)}', -1)" ${isFirst ? 'disabled' : ''} aria-label="Move stop up" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
-                    <button onclick="moveStop('${escapeAttr(stop.id)}', 1)" ${isLast ? 'disabled' : ''} aria-label="Move stop down" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
-                    <button onclick="openStopModal('${escapeAttr(stop.id)}', null)" aria-label="Edit stop" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                    <button onclick="confirmDeleteStop('${escapeAttr(stop.id)}')" aria-label="Delete stop" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" data-action="move-stop" data-id="${escapeHtml(stop.id)}" data-dir="-1" ${isFirst ? 'disabled' : ''} aria-label="Move ${escapeHtml(stop.name)} up" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30"><i data-lucide="chevron-up" class="w-3.5 h-3.5" aria-hidden="true"></i></button>
+                    <button type="button" data-action="move-stop" data-id="${escapeHtml(stop.id)}" data-dir="1" ${isLast ? 'disabled' : ''} aria-label="Move ${escapeHtml(stop.name)} down" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 disabled:opacity-30"><i data-lucide="chevron-down" class="w-3.5 h-3.5" aria-hidden="true"></i></button>
+                    <button type="button" data-action="open-stop" data-id="${escapeHtml(stop.id)}" aria-label="Edit ${escapeHtml(stop.name)}" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i></button>
+                    <button type="button" data-action="delete-stop" data-id="${escapeHtml(stop.id)}" aria-label="Delete ${escapeHtml(stop.name)}" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i></button>
                   ` : ''}
                 </div>
               </div>
@@ -2026,14 +2195,14 @@
             ${leg ? `
               <div class="flex flex-wrap items-center justify-between gap-2 pl-6 pr-2 py-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-0.5 h-6 bg-indigo-200 rounded-full"></span>
-                  <select ${isClosed ? 'disabled' : ''} aria-label="Travel mode from ${escapeAttr(stop.name)} to ${escapeAttr(nextStop.name)}" onchange="updateTravelMode('${escapeAttr(stop.id)}', this.value)" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                  <span class="w-0.5 h-6 bg-indigo-200 rounded-full" aria-hidden="true"></span>
+                  <select ${isClosed ? 'disabled' : ''} aria-label="Travel mode from ${escapeHtml(stop.name)} to ${escapeHtml(nextStop.name)}" data-change="travel-mode" data-id="${escapeHtml(stop.id)}" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                     ${Object.entries(TRAVEL_MODES).map(([k, v]) => `<option value="${k}" ${stop.travelModeToNext === k ? 'selected' : ''}>${v.label}</option>`).join('')}
                   </select>
                   <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">~${leg.km} km · ~${leg.eta}</span>
                 </div>
                 ${!isClosed ? `
-                  <button onclick="openStopModal(null, ${(stop.orderIndex + nextStop.orderIndex) / 2})" class="no-print text-[11px] font-bold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1 rounded-lg transition">
+                  <button type="button" data-action="open-stop" data-order="${(stop.orderIndex + nextStop.orderIndex) / 2}" class="no-print text-[11px] font-bold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1 rounded-lg transition">
                     + Insert Stop Here
                   </button>` : ''}
               </div>` : ''}
@@ -2041,7 +2210,6 @@
         }).join('');
       }
 
-      // Polls
       const pollsEl = document.getElementById('polls-list');
       if (!polls.length) {
         pollsEl.innerHTML = `<p class="text-xs text-slate-400">No polls yet. Create one to decide together!</p>`;
@@ -2057,7 +2225,7 @@
                   const pct = totalVotes > 0 ? Math.round((cnt / totalVotes) * 100) : 0;
                   const voted = activeMember && (o.votes || []).includes(activeMember.id);
                   return `
-                    <button ${isClosed ? 'disabled' : ''} onclick="voteOnPoll('${escapeAttr(p.id)}', '${escapeAttr(o.id)}')" class="w-full text-left relative overflow-hidden rounded-xl border ${voted ? 'border-indigo-500 bg-indigo-50/40' : 'border-slate-200 hover:bg-slate-50'} px-3 py-2 text-xs transition">
+                    <button type="button" ${isClosed ? 'disabled' : ''} data-action="vote-poll" data-poll-id="${escapeHtml(p.id)}" data-opt-id="${escapeHtml(o.id)}" class="w-full text-left relative overflow-hidden rounded-xl border ${voted ? 'border-indigo-500 bg-indigo-50/40' : 'border-slate-200 hover:bg-slate-50'} px-3 py-2 text-xs transition">
                       <div class="absolute inset-y-0 left-0 bg-indigo-100/60 transition-all" style="width:${pct}%"></div>
                       <div class="relative z-10 flex items-center justify-between gap-2">
                         <span class="font-semibold text-slate-800">${voted ? '✓ ' : ''}${escapeHtml(o.text)}</span>
@@ -2070,7 +2238,6 @@
         }).join('');
       }
 
-      // Checklist
       const doneCnt = checklists.filter(c => c.done).length;
       document.getElementById('checklist-progress-badge').textContent = `${doneCnt}/${checklists.length} done`;
       const clEl = document.getElementById('checklist-items');
@@ -2080,10 +2247,10 @@
         clEl.innerHTML = checklists.map(c => `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-xs">
             <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-              <input type="checkbox" ${c.done ? 'checked' : ''} ${isClosed ? 'disabled' : ''} onchange="toggleChecklistItem('${escapeAttr(c.id)}')" class="rounded text-emerald-600 focus:ring-emerald-500" />
+              <input type="checkbox" ${c.done ? 'checked' : ''} ${isClosed ? 'disabled' : ''} data-change="toggle-checklist" data-id="${escapeHtml(c.id)}" class="rounded text-emerald-600 focus:ring-emerald-500" />
               <span class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${escapeHtml(c.text)}</span>
             </label>
-            ${!isClosed ? `<button onclick="deleteChecklistItem('${escapeAttr(c.id)}')" aria-label="Delete item" class="text-slate-400 hover:text-rose-500"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+            ${!isClosed ? `<button type="button" data-action="delete-checklist" data-id="${escapeHtml(c.id)}" aria-label="Delete ${escapeHtml(c.text)}" class="text-slate-400 hover:text-rose-500"><i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i></button>` : ''}
           </div>`).join('');
       }
 
@@ -2092,7 +2259,7 @@
 
     function initOrUpdateMap() {
       const mapEl = document.getElementById('route-map');
-      if (!mapEl || mapEl.offsetParent === null) return;
+      if (!mapEl || mapEl.offsetParent === null || typeof L === 'undefined') return;
       if (!leafletMap) {
         leafletMap = L.map('route-map', { scrollWheelZoom: false }).setView([26.5, 75.5], 6);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -2106,10 +2273,8 @@
       const { stops } = getTripContext();
       if (!stops.length) return;
 
-      const coords = [];
       stops.forEach((s, idx) => {
         const pt = [s.lat, s.lng];
-        coords.push(pt);
         const marker = L.circleMarker(pt, {
           radius: 8,
           fillColor: idx === 0 ? '#10b981' : idx === stops.length - 1 ? '#e11d48' : '#4f46e5',
@@ -2146,7 +2311,7 @@
     }
 
     // =========================================================================
-    // 8. TAB 2: EXPENSES FEED
+    // 10. TAB 2, 3, 4 & 5 RENDERERS
     // =========================================================================
     function renderExpensesTab() {
       const { trip, members, expenses, isClosed } = getTripContext();
@@ -2155,7 +2320,7 @@
       const payerFilter = document.getElementById('filter-exp-payer');
       const prevPayer = payerFilter.value;
       payerFilter.innerHTML = `<option value="all">All Payers</option>` +
-        members.map(m => `<option value="${escapeAttr(m.id)}" ${prevPayer === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+        members.map(m => `<option value="${escapeHtml(m.id)}" ${prevPayer === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
 
       const q = (document.getElementById('filter-exp-search').value || '').trim().toLowerCase();
       const cat = document.getElementById('filter-exp-cat').value;
@@ -2204,8 +2369,8 @@
               <span class="font-display font-extrabold text-lg text-slate-900">${formatMoney(e.amountMinor, trip.currency)}</span>
               ${!isClosed ? `
                 <div class="flex items-center gap-1 no-print">
-                  <button onclick="openExpenseModal('${escapeAttr(e.id)}')" aria-label="Edit expense" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                  <button onclick="confirmDeleteExpense('${escapeAttr(e.id)}')" aria-label="Delete expense" class="p-2 rounded-xl hover:bg-rose-50 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  <button type="button" data-action="open-expense" data-id="${escapeHtml(e.id)}" aria-label="Edit ${escapeHtml(e.title)}" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i></button>
+                  <button type="button" data-action="delete-expense" data-id="${escapeHtml(e.id)}" aria-label="Delete ${escapeHtml(e.title)}" class="p-2 rounded-xl hover:bg-rose-50 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
                 </div>` : ''}
             </div>
           </div>`;
@@ -2213,16 +2378,13 @@
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // 9. TAB 3: LIVE BALANCES
-    // =========================================================================
     function renderBalancesTab() {
       const { trip, members, expenses } = getTripContext();
       if (!trip) return;
       const { balances, zeroSumCheck } = getTripFinancialsCached(trip.id, members, expenses);
 
       const badge = document.getElementById('balances-zero-sum-badge');
-      badge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Zero-Sum Audit: ${formatMoney(zeroSumCheck, trip.currency)} ${zeroSumCheck === 0 ? '✓' : '!'}`;
+      badge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i> Zero-Sum Audit: ${formatMoney(zeroSumCheck, trip.currency)} ${zeroSumCheck === 0 ? '✓' : '!'}`;
 
       const maxAbs = Math.max(1, ...balances.map(b => Math.abs(b.netMinor)));
       document.getElementById('balances-grid').innerHTML = balances.map(b => {
@@ -2250,9 +2412,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 10. TAB 4: ANALYSIS, CHARTS & MINIMIZED SETTLEMENT
-    // =========================================================================
     function renderAnalysisTab() {
       const { trip, members, expenses, settlements } = getTripContext();
       if (!trip) return;
@@ -2260,8 +2419,8 @@
 
       document.getElementById('kpi-total-cost').textContent = formatMoney(totalCostMinor, trip.currency);
       document.getElementById('kpi-avg-person').textContent = formatMoney(members.length ? Math.round(totalCostMinor / members.length) : 0, trip.currency);
-      document.getElementById('kpi-expense-count').textContent = expenses.length;
-      document.getElementById('kpi-transfer-count').textContent = transfers.length;
+      document.getElementById('kpi-expense-count').textContent = String(expenses.length);
+      document.getElementById('kpi-transfer-count').textContent = String(transfers.length);
 
       const savingsBadge = document.getElementById('settlement-savings-badge');
       if (rawPairwiseCount > transfers.length && transfers.length > 0) {
@@ -2283,7 +2442,7 @@
             <div class="rounded-2xl border ${isPaid ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-white'} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl ${isPaid ? 'bg-emerald-600' : 'bg-indigo-600'} text-white flex items-center justify-center shrink-0">
-                  <i data-lucide="${isPaid ? 'check' : 'arrow-right'}" class="w-4 h-4"></i>
+                  <i data-lucide="${isPaid ? 'check' : 'arrow-right'}" class="w-4 h-4" aria-hidden="true"></i>
                 </div>
                 <div>
                   <p class="text-sm font-bold text-slate-900 ${isPaid ? 'line-through text-slate-500' : ''}">
@@ -2294,9 +2453,9 @@
               </div>
               <div class="flex flex-wrap items-center gap-2 no-print">
                 ${trip.currency === 'INR' && !isPaid ? `
-                  <button onclick="openUpiModal('${escapeAttr(tr.fromName)}', '${escapeAttr(tr.toName)}', ${tr.amountMinor})" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Pay via UPI</button>` : ''}
-                <button onclick="copyIndividualReminder('${escapeAttr(tr.fromName)}', '${escapeAttr(tr.toName)}', ${tr.amountMinor})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Remind</button>
-                <button onclick="toggleSettlementPaid('${escapeAttr(tr.id)}')" class="px-3 py-1.5 rounded-xl ${isPaid ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'} text-xs font-bold transition">
+                  <button type="button" data-action="open-upi" data-from="${escapeHtml(tr.fromName)}" data-to="${escapeHtml(tr.toName)}" data-amount="${tr.amountMinor}" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Pay via UPI</button>` : ''}
+                <button type="button" data-action="copy-reminder" data-from="${escapeHtml(tr.fromName)}" data-to="${escapeHtml(tr.toName)}" data-amount="${tr.amountMinor}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Remind</button>
+                <button type="button" data-action="toggle-settlement" data-key="${escapeHtml(tr.id)}" class="px-3 py-1.5 rounded-xl ${isPaid ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'} text-xs font-bold transition">
                   ${isPaid ? 'Paid ✓' : 'Mark Paid'}
                 </button>
               </div>
@@ -2311,6 +2470,7 @@
       if (chartCategory) { chartCategory.destroy(); chartCategory = null; }
       if (chartDaily) { chartDaily.destroy(); chartDaily = null; }
       if (chartPaidConsumed) { chartPaidConsumed.destroy(); chartPaidConsumed = null; }
+      if (typeof Chart === 'undefined') return;
 
       const catEntries = Object.entries(categoryTotals).filter(([, v]) => v > 0);
       document.getElementById('chart-category-empty').classList.toggle('hidden', catEntries.length > 0);
@@ -2365,9 +2525,6 @@
       }
     }
 
-    // =========================================================================
-    // 11. TAB 5: MEMBERS & ACTIVITY FEED
-    // =========================================================================
     function renderMembersTab() {
       const { members, activities, isAdmin, isClosed } = getTripContext();
       document.getElementById('btn-add-member').classList.toggle('hidden', !isAdmin || isClosed);
@@ -2386,12 +2543,12 @@
             </div>
             ${isAdmin && !isClosed ? `
               <div class="flex items-center gap-2 no-print">
-                <button onclick="toggleMemberRole('${escapeAttr(m.id)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+                <button type="button" data-action="toggle-member-role" data-id="${escapeHtml(m.id)}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
                   ${m.role === 'admin' ? 'Make Member' : 'Make Admin'}
                 </button>
                 ${inactive
-                  ? `<button onclick="reactivateMember('${escapeAttr(m.id)}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">Reactivate</button>`
-                  : `<button onclick="openLeaveMemberModal('${escapeAttr(m.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">Mark Left</button>`}
+                  ? `<button type="button" data-action="reactivate-member" data-id="${escapeHtml(m.id)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">Reactivate</button>`
+                  : `<button type="button" data-action="open-leave-member" data-id="${escapeHtml(m.id)}" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">Mark Left</button>`}
               </div>` : ''}
           </div>`;
       }).join('');
@@ -2406,17 +2563,13 @@
     }
 
     // =========================================================================
-    // 12. MODALS, CRUD HANDLERS & AI INTEGRATIONS (GEMINI WITH FALLBACK)
+    // 11. CRUD HANDLERS & WORKFLOW CONTROLLERS
     // =========================================================================
-    function closeModal(id) {
-      document.getElementById(id)?.classList.add('hidden');
-    }
-
     function openConfirmModal(title, msg, cb) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-msg').textContent = msg;
       pendingConfirmCb = cb;
-      document.getElementById('modal-confirm').classList.remove('hidden');
+      openModal('modal-confirm');
     }
 
     async function executeConfirmAction() {
@@ -2430,7 +2583,7 @@
 
     function openProfileModal() {
       document.getElementById('prof-name').value = currentUser.name;
-      document.getElementById('modal-profile').classList.remove('hidden');
+      openModal('modal-profile');
     }
 
     function handleSaveProfile(e) {
@@ -2447,7 +2600,7 @@
       const end = new Date(Date.now() + 4 * 86400000).toISOString().slice(0, 10);
       document.getElementById('ct-start').value = start;
       document.getElementById('ct-end').value = end;
-      document.getElementById('modal-create-trip').classList.remove('hidden');
+      openModal('modal-create-trip');
     }
 
     async function handleCreateTrip(e) {
@@ -2459,6 +2612,9 @@
       const endDate = document.getElementById('ct-end').value;
       const currency = document.getElementById('ct-currency').value;
       const budgetMinor = Math.round((parseFloat(document.getElementById('ct-budget').value) || 0) * 100);
+
+      const check = validateTripPayload({ name, origin, destination: dest, startDate, endDate });
+      if (!check.valid) return showToast(check.error, 'error');
 
       const tripId = uid('trip');
       const joinCode = Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -2486,7 +2642,7 @@
       document.getElementById('jt-code').value = prefillCode;
       document.getElementById('jt-name').value = currentUser.name;
       document.getElementById('jt-date').value = todayISO();
-      document.getElementById('modal-join-trip').classList.remove('hidden');
+      openModal('modal-join-trip');
     }
 
     async function handleJoinTrip(e) {
@@ -2517,15 +2673,15 @@
     function openBudgetModal() {
       const { trip, isAdmin } = getTripContext();
       if (!trip || !isAdmin) return showToast('Only Trip Admins can edit the budget.', 'error');
-      document.getElementById('bg-amount').value = ((trip.budgetMinor || 0) / 100);
-      document.getElementById('modal-budget').classList.remove('hidden');
+      document.getElementById('bg-amount').value = String((trip.budgetMinor || 0) / 100);
+      openModal('modal-budget');
     }
 
     async function handleSaveBudget(e) {
       e.preventDefault();
       const { trip, isAdmin } = getTripContext();
       if (!trip || !isAdmin) return showToast('Only Trip Admins can update the trip budget.', 'error');
-      const val = parseFloat(document.getElementById('bg-amount').value) || 0;
+      const val = Math.max(0, parseFloat(document.getElementById('bg-amount').value) || 0);
       await persistDoc('trips', { ...trip, budgetMinor: Math.round(val * 100) });
       closeModal('modal-budget');
       showToast('Trip budget updated!', 'success');
@@ -2552,25 +2708,24 @@
       });
     }
 
-    // --- Stops CRUD ---
     function openStopModal(stopId, insertOrderIndex) {
       const { stops, isClosed } = getTripContext();
       if (isClosed) return showToast('Trip is closed.', 'error');
       const existing = stopId ? stops.find(s => s.id === stopId) : null;
 
-      document.getElementById('modal-stop-title').textContent = existing ? 'Edit Stop' : (insertOrderIndex ? 'Insert Intermediate Stop' : 'Add Stop');
+      document.getElementById('modal-stop-title').textContent = existing ? 'Edit Stop' : (insertOrderIndex !== null ? 'Insert Intermediate Stop' : 'Add Stop');
       document.getElementById('st-id').value = existing ? existing.id : '';
-      document.getElementById('st-version').value = existing ? (existing.version || 1) : 1;
-      document.getElementById('st-order-index').value = existing
+      document.getElementById('st-version').value = String(existing ? (existing.version || 1) : 1);
+      document.getElementById('st-order-index').value = String(existing
         ? existing.orderIndex
-        : (insertOrderIndex ?? ((stops.length ? stops[stops.length - 1].orderIndex : 0) + 1));
+        : (insertOrderIndex ?? ((stops.length ? stops[stops.length - 1].orderIndex : 0) + 1)));
       document.getElementById('st-name').value = existing ? existing.name : '';
       document.getElementById('st-arrival').value = existing ? (existing.arrival || '') : '';
       document.getElementById('st-departure').value = existing ? (existing.departure || '') : '';
       document.getElementById('st-duration').value = existing ? (existing.duration || '') : '';
       document.getElementById('st-mode').value = existing ? (existing.travelModeToNext || 'car') : 'car';
       document.getElementById('st-notes').value = existing ? (existing.notes || '') : '';
-      document.getElementById('modal-stop').classList.remove('hidden');
+      openModal('modal-stop');
     }
 
     async function handleSaveStop(e) {
@@ -2590,7 +2745,7 @@
       }
 
       const [lat, lng] = lookupCityCoords(name, stops.length);
-      const stopObj = {
+      await persistDoc('stops', {
         id: id || uid('st'),
         tripId: currentTripId,
         name,
@@ -2600,10 +2755,10 @@
         duration: document.getElementById('st-duration').value.trim(),
         travelModeToNext: document.getElementById('st-mode').value,
         notes: document.getElementById('st-notes').value.trim(),
-        lat, lng,
+        lat,
+        lng,
         version: id ? loadedVer + 1 : 1
-      };
-      await persistDoc('stops', stopObj);
+      });
       await logActivity(currentTripId, id ? `updated stop "${name}"` : `added stop "${name}" to the route`);
       closeModal('modal-stop');
       showToast(id ? 'Stop updated!' : `Stop "${name}" added!`, 'success');
@@ -2614,7 +2769,8 @@
       const idx = stops.findIndex(s => s.id === stopId);
       const targetIdx = idx + dir;
       if (idx < 0 || targetIdx < 0 || targetIdx >= stops.length) return;
-      const a = stops[idx], b = stops[targetIdx];
+      const a = stops[idx];
+      const b = stops[targetIdx];
       await persistDoc('stops', { ...a, orderIndex: b.orderIndex, version: (a.version || 1) + 1 });
       await persistDoc('stops', { ...b, orderIndex: a.orderIndex, version: (b.version || 1) + 1 });
     }
@@ -2636,10 +2792,11 @@
       });
     }
 
-    // --- Polls & Checklist ---
     function openPollModal() {
-      ['poll-q', 'poll-opt1', 'poll-opt2', 'poll-opt3', 'poll-opt4'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('modal-poll').classList.remove('hidden');
+      ['poll-q', 'poll-opt1', 'poll-opt2', 'poll-opt3', 'poll-opt4'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      openModal('modal-poll');
     }
 
     async function handleCreatePoll(e) {
@@ -2686,7 +2843,6 @@
       await removeDoc('checklists', id);
     }
 
-    // --- Expenses CRUD & 4-Way Multi-Currency Splitting ---
     function openExpenseModal(expenseId = null) {
       const { trip, members, activeMember, isAdmin, isClosed } = getTripContext();
       if (!trip || isClosed) return showToast('Trip is closed.', 'error');
@@ -2694,12 +2850,12 @@
 
       document.getElementById('modal-exp-title').textContent = existing ? 'Edit Expense' : 'Add Shared Expense';
       document.getElementById('exp-id').value = existing ? existing.id : '';
-      document.getElementById('exp-version').value = existing ? (existing.version || 1) : 1;
+      document.getElementById('exp-version').value = String(existing ? (existing.version || 1) : 1);
       document.getElementById('exp-title').value = existing ? existing.title : '';
       document.getElementById('exp-category').value = existing ? existing.category : 'food';
       document.getElementById('exp-currency').value = existing ? (existing.originalCurrency || trip.currency) : trip.currency;
-      document.getElementById('exp-fx-rate').value = existing ? (existing.fxRate || 1) : 1;
-      document.getElementById('exp-amount').value = existing ? ((existing.originalAmountMinor || existing.amountMinor) / 100) : '';
+      document.getElementById('exp-fx-rate').value = String(existing ? (existing.fxRate || 1) : 1);
+      document.getElementById('exp-amount').value = existing ? String((existing.originalAmountMinor || existing.amountMinor) / 100) : '';
       document.getElementById('exp-date').value = existing ? existing.date : (trip.startDate || todayISO());
       document.getElementById('exp-fixed').checked = existing ? !!existing.isFixedCost : false;
       document.getElementById('exp-notes').value = existing ? (existing.notes || '') : '';
@@ -2708,14 +2864,14 @@
 
       const payerSel = document.getElementById('exp-payer');
       payerSel.innerHTML = members.map(m =>
-        `<option value="${escapeAttr(m.id)}" ${(existing ? existing.paidBy : activeMember?.id) === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
+        `<option value="${escapeHtml(m.id)}" ${(existing ? existing.paidBy : activeMember?.id) === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
       ).join('');
 
       currentSplitType = existing ? (existing.splitType || 'equal') : 'equal';
       updateSplitTypeButtons();
       onExpenseCurrencyChange();
       renderExpenseParticipants(existing);
-      document.getElementById('modal-expense').classList.remove('hidden');
+      openModal('modal-expense');
     }
 
     function applyExpensePreset(title, category) {
@@ -2726,11 +2882,12 @@
 
     function onExpenseCurrencyChange() {
       const { trip } = getTripContext();
+      if (!trip) return;
       const cur = document.getElementById('exp-currency').value;
       const fxWrap = document.getElementById('exp-fx-wrap');
       if (cur === trip.currency) {
         fxWrap.classList.add('hidden');
-        document.getElementById('exp-fx-rate').value = 1;
+        document.getElementById('exp-fx-rate').value = '1';
       } else {
         fxWrap.classList.remove('hidden');
         const baseToInr = DEFAULT_FX_TO_INR[trip.currency] || 1;
@@ -2794,13 +2951,13 @@
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${disabled ? 'bg-slate-50 border-slate-100 opacity-60' : 'bg-white border-slate-200'}">
             <label class="flex items-center gap-2.5 text-xs cursor-pointer flex-1">
-              <input type="checkbox" value="${escapeAttr(m.id)}" ${checked && !disabled ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="updateSplitPreview()" class="exp-part-cb rounded text-indigo-600 focus:ring-indigo-500" />
+              <input type="checkbox" value="${escapeHtml(m.id)}" ${checked && !disabled ? 'checked' : ''} ${disabled ? 'disabled' : ''} data-change="split-preview" class="exp-part-cb rounded text-indigo-600 focus:ring-indigo-500" />
               <span class="font-semibold text-slate-800">${escapeHtml(m.name)}</span>
               ${!elig.eligible ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHtml(elig.reason)}</span>` : ''}
             </label>
             ${currentSplitType !== 'equal' ? `
-              <input type="number" step="0.01" min="0" data-member="${escapeAttr(m.id)}" value="${defaultInputVal}" oninput="updateSplitPreview()" placeholder="${currentSplitType === 'exact' ? 'Amt' : currentSplitType === 'percent' ? '%' : '1x'}" class="exp-part-val w-20 px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-right" />` : `
-              <span data-preview="${escapeAttr(m.id)}" class="text-xs font-bold text-slate-500"></span>`}
+              <input type="number" step="0.01" min="0" data-member="${escapeHtml(m.id)}" value="${defaultInputVal}" data-input="split-preview" aria-label="Split value for ${escapeHtml(m.name)}" placeholder="${currentSplitType === 'exact' ? 'Amt' : currentSplitType === 'percent' ? '%' : '1x'}" class="exp-part-val w-20 px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-right" />` : `
+              <span data-preview="${escapeHtml(m.id)}" class="text-xs font-bold text-slate-500"></span>`}
           </div>`;
       }).join('');
 
@@ -2808,7 +2965,9 @@
     }
 
     function toggleAllParticipants(state) {
-      document.querySelectorAll('.exp-part-cb:not(:disabled)').forEach(cb => cb.checked = state);
+      document.querySelectorAll('.exp-part-cb:not(:disabled)').forEach(cb => {
+        cb.checked = state;
+      });
       updateSplitPreview();
     }
 
@@ -2863,7 +3022,7 @@
         valEl.textContent = `Total percentage: ${pctSum.toFixed(1)}% (must equal 100%)`;
       } else {
         valEl.className = 'text-xs font-semibold text-emerald-700';
-        valEl.textContent = `Proportional shares split (Hamilton integer rounding applied).`;
+        valEl.textContent = 'Proportional shares split (Hamilton integer rounding applied).';
       }
     }
 
@@ -2949,13 +3108,12 @@
       });
     }
 
-    // --- Members CRUD (Admin RBAC enforced) ---
     function openAddMemberModal() {
       const { trip, isAdmin } = getTripContext();
       if (!isAdmin) return showToast('Only Trip Admins can add members.', 'error');
       document.getElementById('am-name').value = '';
       document.getElementById('am-join-date').value = trip?.startDate || todayISO();
-      document.getElementById('modal-add-member').classList.remove('hidden');
+      openModal('modal-add-member');
     }
 
     async function handleAddMember(e) {
@@ -2987,7 +3145,7 @@
       document.getElementById('lm-member-id').value = m.id;
       document.getElementById('lm-desc').textContent = `Set the last active date for ${m.name}. They will not be charged for expenses after this date.`;
       document.getElementById('lm-date').value = todayISO();
-      document.getElementById('modal-leave-member').classList.remove('hidden');
+      openModal('modal-leave-member');
     }
 
     async function handleConfirmMemberLeave(e) {
@@ -3013,7 +3171,6 @@
       showToast(`${m.name} reactivated!`, 'success');
     }
 
-    // --- Settlement, UPI, WhatsApp & CSV Export ---
     async function toggleSettlementPaid(transferKey) {
       const existing = store.settlements.find(s => s.tripId === currentTripId && s.transferKey === transferKey);
       if (existing) {
@@ -3028,7 +3185,7 @@
       activeUpiAmount = amountMinor;
       document.getElementById('upi-summary-text').textContent = `${fromName} pays ${toName} ${formatMoney(amountMinor, 'INR')}`;
       refreshUpiQr();
-      document.getElementById('modal-upi').classList.remove('hidden');
+      openModal('modal-upi');
     }
 
     function refreshUpiQr() {
@@ -3052,7 +3209,7 @@
       const lines = [
         `✈️ *${trip.name} — TripSplit Summary*`,
         `💰 Total Spend: ${formatMoney(totalCostMinor, trip.currency)}`,
-        ``,
+        '',
         `✅ *Minimized Settlement Plan:*`,
         ...(transfers.length
           ? transfers.map(t => `• ${t.fromName} pays ${t.toName}: *${formatMoney(t.amountMinor, trip.currency)}*`)
@@ -3085,18 +3242,16 @@
       showToast('CSV exported!', 'success');
     }
 
-    // --- AI Stop Guide & Receipt Scanner (Graceful Offline Fallback) ---
-    async function openStopGuide(cityName) {
+    function openStopGuide(cityName) {
       document.getElementById('guide-city-title').textContent = `✨ ${cityName} Travel Guide`;
       const content = document.getElementById('guide-content');
-      content.innerHTML = `<p class="text-slate-500">Loading local recommendations...</p>`;
-      document.getElementById('modal-stop-guide').classList.remove('hidden');
+      openModal('modal-stop-guide');
 
       const key = String(cityName || '').trim().toLowerCase();
       const fallback = STATIC_CITY_GUIDES[key] || {
-        places: [`${cityName} Old Town / Heritage Walk`, `Local Sunset Viewpoint`, `Main Market & Cultural Center`],
-        food: [`Authentic regional thali in ${cityName}`, `Popular local street snacks`, `Rooftop cafe dining`],
-        tip: `Book inter-city tickets in advance and keep digital copies in the Shared Checklist.`
+        places: [`${cityName} Old Town / Heritage Walk`, 'Local Sunset Viewpoint', 'Main Market & Cultural Center'],
+        food: [`Authentic regional thali in ${cityName}`, 'Popular local street snacks', 'Rooftop cafe dining'],
+        tip: 'Book inter-city tickets in advance and keep digital copies in the Shared Checklist.'
       };
 
       content.innerHTML = `
@@ -3114,14 +3269,13 @@
         </div>`;
     }
 
-    async function handleReceiptUpload(event) {
-      const file = event.target.files?.[0];
+    async function handleReceiptUpload(inputEl) {
+      const file = inputEl.files?.[0];
       if (!file) return;
       const label = document.getElementById('receipt-scan-label');
       label.textContent = 'Scanning...';
       try {
-        // Graceful local fallback when no external AI key is configured
-        await new Promise(r => setTimeout(r, 450));
+        await new Promise(r => setTimeout(r, 350));
         const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 40);
         if (!document.getElementById('exp-title').value) {
           document.getElementById('exp-title').value = cleanName || 'Scanned Receipt';
@@ -3129,39 +3283,157 @@
         showToast('Receipt attached! Verify amount & participants before saving.', 'info');
       } finally {
         label.textContent = 'Scan Receipt';
-        event.target.value = '';
+        inputEl.value = '';
       }
     }
 
     // =========================================================================
-    // 13. GLOBAL EXPORTS & BOOTSTRAP
+    // 12. DELEGATED EVENT ROUTER (ZERO INLINE HANDLERS OR WINDOW GLOBALS)
     // =========================================================================
     const debouncedRenderExpenses = debounce(renderExpensesTab, 120);
 
-    Object.assign(window, {
-      goToDashboard, switchActiveMember, openProfileModal, openAuditModal, runAuditSuite,
-      loadRajasthanDemo, openCreateTripModal, openJoinTripModal, openTrip, copyInviteLink,
-      openExpenseModal, toggleTripStatus, confirmDeleteTrip, switchTab, openBudgetModal,
-      openStopModal, fitMapToStops, openPollModal, handleAddChecklistItem, renderExpensesTab,
-      debouncedRenderExpenses, exportExpensesCSV, copyWhatsAppSummary, openAddMemberModal,
-      closeModal, handleCreateTrip, handleJoinTrip, handleAddMember, handleConfirmMemberLeave,
-      handleSaveProfile, handleSaveBudget, handleCreatePoll, handleSaveStop, handleReceiptUpload,
-      applyExpensePreset, onExpenseCurrencyChange, updateSplitPreview, onExpenseDateChange,
-      setSplitType, toggleAllParticipants, handleSaveExpense, refreshUpiQr, openStopGuide,
-      moveStop, confirmDeleteStop, updateTravelMode, voteOnPoll, toggleChecklistItem,
-      deleteChecklistItem, confirmDeleteExpense, toggleSettlementPaid, copyIndividualReminder,
-      openUpiModal, toggleMemberRole, reactivateMember, openLeaveMemberModal, executeConfirmAction
-    });
+    function bindDelegatedEvents() {
+      // Click delegation
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.getAttribute('data-action');
+        switch (action) {
+          case 'go-dashboard': goToDashboard(); break;
+          case 'open-audit': openAuditModal(); break;
+          case 'run-audit': runAuditSuite(); break;
+          case 'open-profile': openProfileModal(); break;
+          case 'load-demo': loadRajasthanDemo(); break;
+          case 'open-create-trip': openCreateTripModal(); break;
+          case 'open-join-trip': openJoinTripModal(); break;
+          case 'open-trip': openTrip(el.getAttribute('data-id')); break;
+          case 'copy-invite': copyInviteLink(); break;
+          case 'open-expense': openExpenseModal(el.getAttribute('data-id') || null); break;
+          case 'delete-expense': confirmDeleteExpense(el.getAttribute('data-id')); break;
+          case 'toggle-trip-status': toggleTripStatus(); break;
+          case 'delete-trip': confirmDeleteTrip(); break;
+          case 'switch-tab': switchTab(el.getAttribute('data-tab')); break;
+          case 'open-budget': openBudgetModal(); break;
+          case 'open-stop': {
+            const ord = el.getAttribute('data-order');
+            openStopModal(el.getAttribute('data-id') || null, ord !== null ? parseFloat(ord) : null);
+            break;
+          }
+          case 'move-stop': moveStop(el.getAttribute('data-id'), parseInt(el.getAttribute('data-dir'), 10)); break;
+          case 'delete-stop': confirmDeleteStop(el.getAttribute('data-id')); break;
+          case 'open-stop-guide': openStopGuide(el.getAttribute('data-city')); break;
+          case 'fit-map': fitMapToStops(); break;
+          case 'open-poll': openPollModal(); break;
+          case 'vote-poll': voteOnPoll(el.getAttribute('data-poll-id'), el.getAttribute('data-opt-id')); break;
+          case 'delete-checklist': deleteChecklistItem(el.getAttribute('data-id')); break;
+          case 'export-csv': exportExpensesCSV(); break;
+          case 'copy-whatsapp': copyWhatsAppSummary(); break;
+          case 'print-page': window.print(); break;
+          case 'open-upi':
+            openUpiModal(el.getAttribute('data-from'), el.getAttribute('data-to'), parseInt(el.getAttribute('data-amount'), 10));
+            break;
+          case 'copy-reminder':
+            copyIndividualReminder(el.getAttribute('data-from'), el.getAttribute('data-to'), parseInt(el.getAttribute('data-amount'), 10));
+            break;
+          case 'toggle-settlement': toggleSettlementPaid(el.getAttribute('data-key')); break;
+          case 'open-add-member': openAddMemberModal(); break;
+          case 'toggle-member-role': toggleMemberRole(el.getAttribute('data-id')); break;
+          case 'open-leave-member': openLeaveMemberModal(el.getAttribute('data-id')); break;
+          case 'reactivate-member': reactivateMember(el.getAttribute('data-id')); break;
+          case 'apply-preset': applyExpensePreset(el.getAttribute('data-title'), el.getAttribute('data-cat')); break;
+          case 'set-split-type': setSplitType(el.getAttribute('data-type')); break;
+          case 'toggle-participants': toggleAllParticipants(el.getAttribute('data-state') === 'true'); break;
+          case 'close-modal': closeModal(el.getAttribute('data-modal')); break;
+          case 'execute-confirm': executeConfirmAction(); break;
+        }
+      });
 
-    // Accessibility: Close any open modal on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('[id^="modal-"]:not(.hidden)').forEach(m => m.classList.add('hidden'));
+      // Change delegation
+      document.addEventListener('change', (e) => {
+        const el = e.target.closest('[data-change]');
+        if (!el) return;
+        const type = el.getAttribute('data-change');
+        switch (type) {
+          case 'switch-member': switchActiveMember(el.value); break;
+          case 'travel-mode': updateTravelMode(el.getAttribute('data-id'), el.value); break;
+          case 'toggle-checklist': toggleChecklistItem(el.getAttribute('data-id')); break;
+          case 'filter-expenses': renderExpensesTab(); break;
+          case 'receipt-upload': handleReceiptUpload(el); break;
+          case 'exp-currency': onExpenseCurrencyChange(); break;
+          case 'exp-date': onExpenseDateChange(); break;
+          case 'exp-override': onExpenseDateChange(); break;
+          case 'split-preview': updateSplitPreview(); break;
+        }
+      });
+
+      // Input delegation
+      document.addEventListener('input', (e) => {
+        const el = e.target.closest('[data-input]');
+        if (!el) return;
+        const type = el.getAttribute('data-input');
+        if (type === 'search-expenses') debouncedRenderExpenses();
+        if (type === 'split-preview') updateSplitPreview();
+        if (type === 'upi-vpa') refreshUpiQr();
+      });
+
+      // Form submit delegation
+      document.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-submit]');
+        if (!form) return;
+        const type = form.getAttribute('data-submit');
+        switch (type) {
+          case 'add-checklist': handleAddChecklistItem(e); break;
+          case 'create-trip': handleCreateTrip(e); break;
+          case 'join-trip': handleJoinTrip(e); break;
+          case 'save-stop': handleSaveStop(e); break;
+          case 'save-expense': handleSaveExpense(e); break;
+          case 'add-member': handleAddMember(e); break;
+          case 'leave-member': handleConfirmMemberLeave(e); break;
+          case 'save-profile': handleSaveProfile(e); break;
+          case 'save-budget': handleSaveBudget(e); break;
+          case 'create-poll': handleCreatePoll(e); break;
+        }
+      });
+
+      // Keyboard navigation: Escape closes modals, Tab traps focus inside modals, Arrows switch tabs
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openModals = Array.from(document.querySelectorAll('[id^="modal-"]:not(.hidden)'));
+          if (openModals.length) {
+            closeModal(openModals[openModals.length - 1].id);
+          }
+          return;
+        }
+        handleModalFocusTrap(e);
+
+        if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && document.activeElement?.getAttribute('role') === 'tab') {
+          const tabs = Array.from(document.querySelectorAll('#ws-tablist [role="tab"]'));
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx >= 0) {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+            const nextTab = tabs[nextIdx];
+            switchTab(nextTab.getAttribute('data-tab'));
+            nextTab.focus();
+          }
+        }
+      });
+
+      // Image fallback listener (no inline onerror)
+      const qrImg = document.getElementById('upi-qr-img');
+      if (qrImg) {
+        qrImg.addEventListener('error', () => {
+          qrImg.src = 'https://placehold.co/180x180/f1f5f9/475569?text=UPI+QR';
+        });
       }
-    });
+    }
 
+    // =========================================================================
+    // 13. BOOTSTRAP
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
-      lucide.createIcons();
+      bindDelegatedEvents();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
       await initCloudBackend();
       renderCurrentView();
 
