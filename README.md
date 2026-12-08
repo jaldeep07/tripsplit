@@ -1,6 +1,6 @@
 # TripSplit — Collaborative Group Trip Planner & Smart Expense Settlement
 
-**Live Deployed App:** https://tripsplit.vercel.app *(replace with your exact Vercel link after deploying)*
+**Live Deployed App:**https://tripsplit-psi-dun.vercel.app *(replace with your exact Vercel link after deploying)*
 
 ## Overview
 TripSplit is a mobile-first, real-time collaborative web app for planning multi-stop group trips, tracking shared multi-currency expenses with late-joiner/early-leaver fairness, and generating deterministic, minimized end-of-trip settlements.
